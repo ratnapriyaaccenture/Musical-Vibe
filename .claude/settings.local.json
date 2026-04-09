@@ -23,7 +23,9 @@
       "Bash(taskkill /F /IM node.exe)",
       "Bash(npx --yes kill-port 4000)",
       "Bash(taskkill /F /IM mongod.exe)",
-      "Bash(npx tsc:*)"
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(python -m json.tool)"
     ]
   }
 }
