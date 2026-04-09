@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(dir \"C:\\\\Users\\\\ratna.d.priya\\\\Musical-Vibe\\\\node_modules\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); bad=[k for k,v in d.get\\(''''packages'''',{}\\).items\\(\\) if not v.get\\(''''version'''',''''1.0''''\\)]; print\\(bad[:10]\\)\")",
+      "Bash(node:*)",
+      "Bash(del \"C:\\\\Users\\\\ratna.d.priya\\\\Musical-Vibe\\\\package-lock.json\")",
+      "Bash(node_modules/.bin/vite build:*)",
+      "Bash(\"../../node_modules/.bin/vite.cmd\" build:*)",
+      "Bash(npx eas:*)",
+      "Bash(kill %1 %2)",
+      "Bash(npx turbo:*)",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); deps={**d.get\\(''''dependencies'''',{}\\),**d.get\\(''''devDependencies'''',{}\\)}; [print\\(k,v\\) for k,v in deps.items\\(\\)]\")",
+      "Bash(eas --version)",
+      "Bash(npx eas-cli:*)",
+      "Bash(eas build:*)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/ratna.d.priya/**)",
+      "Bash(python3:*)",
+      "Bash(npx kill-port:*)",
+      "Bash(taskkill /F /IM node.exe)",
+      "Bash(npx --yes kill-port 4000)",
+      "Bash(taskkill /F /IM mongod.exe)",
+      "Bash(npx tsc:*)"
+    ]
+  }
+}

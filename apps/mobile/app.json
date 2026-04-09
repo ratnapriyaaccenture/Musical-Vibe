@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Musical Vibe",
+    "slug": "musical-vibe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#050508",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#050508"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.musicalvibe.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "MusicalVibe needs microphone access to record your audio for music generation."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#050508"
+      },
+      "package": "com.musicalvibe.app",
+      "permissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-av",
+        { "microphonePermission": "Allow Musical Vibe to access your microphone for music recording." }
+      ]
+    ]
+  }
+}

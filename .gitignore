@@ -1,0 +1,15 @@
+node_modules
+dist
+build
+.next
+.turbo
+coverage
+*.log
+.env
+.env.local
+.env.production
+.DS_Store
+*.pem
+.expo
+android
+ios
