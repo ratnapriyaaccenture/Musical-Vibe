@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050508"/>
+      <stop offset="100%" style="stop-color:#0A0A14"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="spotify" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1DB954"/>
+      <stop offset="100%" style="stop-color:#148A3D"/>
+    </linearGradient>
+    <linearGradient id="apple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FC3C44"/>
+      <stop offset="100%" style="stop-color:#C01E2A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="240" height="720" fill="#0A0A0F" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.15"/>
+  <text x="28" y="46" font-family="Georgia,serif" font-size="20" fill="white" font-weight="bold">♪ Musical<tspan fill="#F0C040"> Vibe</tspan></text>
+  <text x="44" y="96" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">📊 Dashboard</text>
+  <text x="44" y="136" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">🎙 Studio</text>
+  <text x="44" y="176" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">📚 Library</text>
+  <rect x="12" y="188" width="216" height="40" rx="8" fill="#F0C040" fill-opacity="0.12" stroke="#F0C040" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="44" y="213" font-family="Arial,sans-serif" font-size="14" fill="#F0C040">🌍 Distribute</text>
+  <!-- Top Bar -->
+  <rect x="240" y="0" width="1040" height="60" fill="#0A0A0F" fill-opacity="0.8"/>
+  <text x="280" y="36" font-family="Arial,sans-serif" font-size="18" fill="white" font-weight="bold">Music Distribution</text>
+  <!-- Title -->
+  <text x="760" y="108" font-family="Georgia,serif" font-size="26" fill="white" text-anchor="middle" font-weight="bold">Distribute to the World</text>
+  <text x="760" y="134" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8" text-anchor="middle">Select platforms · Pay only for what you use · $1.99 per platform</text>
+  <!-- Benefits Row -->
+  <rect x="280" y="150" width="290" height="64" rx="10" fill="#12121A" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="425" y="178" font-family="Arial,sans-serif" font-size="14" fill="#F0C040" text-anchor="middle" font-weight="bold">💰 100% Royalties</text>
+  <text x="425" y="198" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8" text-anchor="middle">Keep every penny you earn</text>
+  <rect x="590" y="150" width="290" height="64" rx="10" fill="#12121A" stroke="#8B5CF6" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="735" y="178" font-family="Arial,sans-serif" font-size="14" fill="#8B5CF6" text-anchor="middle" font-weight="bold">⚡ Fast Distribution</text>
+  <text x="735" y="198" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8" text-anchor="middle">Live within 24–48 hours</text>
+  <rect x="900" y="150" width="290" height="64" rx="10" fill="#12121A" stroke="#22D3EE" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="1045" y="178" font-family="Arial,sans-serif" font-size="14" fill="#22D3EE" text-anchor="middle" font-weight="bold">📊 Revenue Tracking</text>
+  <text x="1045" y="198" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8" text-anchor="middle">Per-platform analytics</text>
+  <!-- Platform Grid -->
+  <text x="280" y="248" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8" font-weight="bold">SELECT PLATFORMS  <tspan fill="#F0C040">4 selected = $7.96</tspan></text>
+  <!-- Spotify - Selected -->
+  <rect x="280" y="262" width="210" height="110" rx="14" fill="#12121A" stroke="#1DB954" stroke-width="2"/>
+  <circle cx="296" cy="278" r="10" fill="#1DB954"/>
+  <text x="296" y="283" font-family="Arial,sans-serif" font-size="10" fill="white" text-anchor="middle">✓</text>
+  <text x="385" y="316" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">🎵</text>
+  <text x="385" y="346" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" text-anchor="middle" font-weight="bold">Spotify</text>
+  <text x="385" y="364" font-family="Arial,sans-serif" font-size="13" fill="#1DB954" text-anchor="middle">$1.99</text>
+  <!-- Apple Music - Selected -->
+  <rect x="506" y="262" width="210" height="110" rx="14" fill="#12121A" stroke="#FC3C44" stroke-width="2"/>
+  <circle cx="522" cy="278" r="10" fill="#FC3C44"/>
+  <text x="522" y="283" font-family="Arial,sans-serif" font-size="10" fill="white" text-anchor="middle">✓</text>
+  <text x="611" y="316" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">🎧</text>
+  <text x="611" y="346" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" text-anchor="middle" font-weight="bold">Apple Music</text>
+  <text x="611" y="364" font-family="Arial,sans-serif" font-size="13" fill="#FC3C44" text-anchor="middle">$1.99</text>
+  <!-- YouTube Music - Selected -->
+  <rect x="732" y="262" width="210" height="110" rx="14" fill="#12121A" stroke="#FF0000" stroke-width="2"/>
+  <circle cx="748" cy="278" r="10" fill="#FF0000"/>
+  <text x="748" y="283" font-family="Arial,sans-serif" font-size="10" fill="white" text-anchor="middle">✓</text>
+  <text x="837" y="316" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">▶</text>
+  <text x="837" y="346" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" text-anchor="middle" font-weight="bold">YouTube Music</text>
+  <text x="837" y="364" font-family="Arial,sans-serif" font-size="13" fill="#FF0000" text-anchor="middle">$1.99</text>
+  <!-- Amazon Music - Selected -->
+  <rect x="958" y="262" width="210" height="110" rx="14" fill="#12121A" stroke="#FF9900" stroke-width="2"/>
+  <circle cx="974" cy="278" r="10" fill="#FF9900"/>
+  <text x="974" y="283" font-family="Arial,sans-serif" font-size="10" fill="white" text-anchor="middle">✓</text>
+  <text x="1063" y="316" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">☁</text>
+  <text x="1063" y="346" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" text-anchor="middle" font-weight="bold">Amazon Music</text>
+  <text x="1063" y="364" font-family="Arial,sans-serif" font-size="13" fill="#FF9900" text-anchor="middle">$1.99</text>
+  <!-- Tidal - Unselected -->
+  <rect x="280" y="386" width="210" height="110" rx="14" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="385" y="430" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">🌊</text>
+  <text x="385" y="460" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" text-anchor="middle" font-weight="bold">Tidal</text>
+  <text x="385" y="478" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">$1.99</text>
+  <!-- Deezer - Unselected -->
+  <rect x="506" y="386" width="210" height="110" rx="14" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="611" y="430" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">🎶</text>
+  <text x="611" y="460" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" text-anchor="middle" font-weight="bold">Deezer</text>
+  <text x="611" y="478" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">$1.99</text>
+  <!-- Pandora - Unselected -->
+  <rect x="732" y="386" width="210" height="110" rx="14" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="837" y="430" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">📻</text>
+  <text x="837" y="460" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" text-anchor="middle" font-weight="bold">Pandora</text>
+  <text x="837" y="478" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">$1.99</text>
+  <!-- SoundCloud - Unselected -->
+  <rect x="958" y="386" width="210" height="110" rx="14" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="1063" y="430" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">☁</text>
+  <text x="1063" y="460" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" text-anchor="middle" font-weight="bold">SoundCloud</text>
+  <text x="1063" y="478" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">$1.99</text>
+  <!-- Checkout Bar -->
+  <rect x="280" y="514" width="960" height="70" rx="14" fill="#12121A" stroke="#F0C040" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="320" y="545" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">4 platforms selected</text>
+  <text x="320" y="567" font-family="Arial,sans-serif" font-size="22" fill="white" font-weight="bold">Total: <tspan fill="#F0C040">$7.96</tspan></text>
+  <rect x="960" y="526" width="260" height="46" rx="23" fill="url(#gold)"/>
+  <text x="1090" y="554" font-family="Arial,sans-serif" font-size="15" fill="#050508" text-anchor="middle" font-weight="bold">💳 Pay &amp; Distribute</text>
+  <text x="760" y="706" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A" text-anchor="middle">🌍 DISTRIBUTION — Multi-Platform Selection with Stripe Checkout ($1.99/platform)</text>
+</svg>

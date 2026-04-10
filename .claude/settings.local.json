@@ -25,7 +25,10 @@
       "Bash(taskkill /F /IM mongod.exe)",
       "Bash(npx tsc:*)",
       "Bash(npm run:*)",
-      "Bash(python -m json.tool)"
+      "Bash(python -m json.tool)",
+      "Bash(dir \"C:\\\\Users\\\\ratna.d.priya\\\\Musical-Vibe\\\\docs\\\\screenshots\")",
+      "Bash(dir \"C:\\\\Users\\\\ratna.d.priya\\\\Musical-Vibe\" /a)",
+      "Bash(ffmpeg -version)"
     ]
   }
 }

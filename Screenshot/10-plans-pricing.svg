@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050508"/>
+      <stop offset="100%" style="stop-color:#0D0A1F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="pro-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6" stop-opacity="0.3"/>
+      <stop offset="100%" style="stop-color:#1A0A2E" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Nav -->
+  <rect x="0" y="0" width="1280" height="60" fill="#0A0A0F" fill-opacity="0.95"/>
+  <text x="48" y="38" font-family="Georgia,serif" font-size="22" fill="white" font-weight="bold">♪ Musical<tspan fill="#F0C040"> Vibe</tspan></text>
+  <text x="900" y="38" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">Features</text>
+  <text x="980" y="38" font-family="Arial,sans-serif" font-size="14" fill="#F0C040">Pricing</text>
+  <rect x="1130" y="16" width="110" height="34" rx="17" fill="url(#gold)"/>
+  <text x="1185" y="38" font-family="Arial,sans-serif" font-size="13" fill="#050508" text-anchor="middle" font-weight="bold">Get Started</text>
+  <!-- Header -->
+  <text x="640" y="104" font-family="Georgia,serif" font-size="32" fill="white" text-anchor="middle" font-weight="bold">Choose Your Plan</text>
+  <text x="640" y="132" font-family="Arial,sans-serif" font-size="15" fill="#A0A0B8" text-anchor="middle">Start free · Upgrade anytime · Cancel anytime</text>
+  <!-- Toggle -->
+  <rect x="550" y="148" width="180" height="36" rx="18" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <rect x="553" y="151" width="87" height="30" rx="15" fill="url(#gold)"/>
+  <text x="597" y="171" font-family="Arial,sans-serif" font-size="13" fill="#050508" text-anchor="middle" font-weight="bold">Monthly</text>
+  <text x="683" y="171" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">Annual</text>
+  <rect x="736" y="152" width="80" height="24" rx="12" fill="#22D3EE" fill-opacity="0.2"/>
+  <text x="776" y="168" font-family="Arial,sans-serif" font-size="11" fill="#22D3EE" text-anchor="middle">Save 20%</text>
+  <!-- Plan Cards -->
+  <!-- Free -->
+  <rect x="60" y="196" width="268" height="470" rx="16" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="194" y="244" font-family="Arial,sans-serif" font-size="16" fill="#A0A0B8" text-anchor="middle" font-weight="bold">Free</text>
+  <text x="194" y="296" font-family="Georgia,serif" font-size="44" fill="white" text-anchor="middle" font-weight="bold">$0</text>
+  <text x="194" y="318" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">Forever free</text>
+  <line x1="80" y1="334" x2="308" y2="334" stroke="#1A1A26" stroke-width="1"/>
+  <text x="98" y="360" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  3 tracks / month</text>
+  <text x="98" y="386" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  MP3 downloads</text>
+  <text x="98" y="412" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  Basic analytics</text>
+  <text x="98" y="438" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A">✗  Distribution</text>
+  <text x="98" y="464" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A">✗  Priority generation</text>
+  <text x="98" y="490" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A">✗  API access</text>
+  <rect x="80" y="618" width="228" height="40" rx="20" fill="none" stroke="#2A2A3A" stroke-width="1.5"/>
+  <text x="194" y="643" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8" text-anchor="middle">Get Started Free</text>
+  <!-- Creator -->
+  <rect x="348" y="196" width="268" height="470" rx="16" fill="#12121A" stroke="#F0C040" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="482" y="244" font-family="Arial,sans-serif" font-size="16" fill="#F0C040" text-anchor="middle" font-weight="bold">Creator</text>
+  <text x="482" y="296" font-family="Georgia,serif" font-size="44" fill="#F0C040" text-anchor="middle" font-weight="bold">$9.99</text>
+  <text x="482" y="318" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">per month</text>
+  <line x1="368" y1="334" x2="596" y2="334" stroke="#1A1A26" stroke-width="1"/>
+  <text x="386" y="360" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  15 tracks / month</text>
+  <text x="386" y="386" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  MP3 downloads</text>
+  <text x="386" y="412" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  Standard analytics</text>
+  <text x="386" y="438" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  2 distribution slots</text>
+  <text x="386" y="464" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  10GB storage</text>
+  <text x="386" y="490" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A">✗  Priority generation</text>
+  <rect x="368" y="618" width="228" height="40" rx="20" fill="url(#gold)"/>
+  <text x="482" y="643" font-family="Arial,sans-serif" font-size="14" fill="#050508" text-anchor="middle" font-weight="bold">Choose Creator</text>
+  <!-- Pro - Highlighted -->
+  <rect x="636" y="176" width="268" height="510" rx="16" fill="url(#pro-glow)" stroke="#8B5CF6" stroke-width="2"/>
+  <rect x="700" y="178" width="140" height="28" rx="14" fill="#8B5CF6"/>
+  <text x="770" y="196" font-family="Arial,sans-serif" font-size="12" fill="white" text-anchor="middle" font-weight="bold">✨ Most Popular</text>
+  <text x="770" y="256" font-family="Arial,sans-serif" font-size="16" fill="#C084FC" text-anchor="middle" font-weight="bold">Pro</text>
+  <text x="770" y="308" font-family="Georgia,serif" font-size="44" fill="white" text-anchor="middle" font-weight="bold">$29.99</text>
+  <text x="770" y="330" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">per month</text>
+  <line x1="656" y1="346" x2="884" y2="346" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="674" y="372" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  60 tracks / month</text>
+  <text x="674" y="398" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  FLAC + WAV downloads</text>
+  <text x="674" y="424" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  Advanced analytics</text>
+  <text x="674" y="450" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  10 distribution slots</text>
+  <text x="674" y="476" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  Priority generation</text>
+  <text x="674" y="502" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  100GB storage</text>
+  <rect x="656" y="648" width="228" height="44" rx="22" fill="#8B5CF6"/>
+  <text x="770" y="675" font-family="Arial,sans-serif" font-size="14" fill="white" text-anchor="middle" font-weight="bold">Choose Pro</text>
+  <!-- Label -->
+  <rect x="924" y="196" width="268" height="470" rx="16" fill="#12121A" stroke="#F0C040" stroke-width="1" stroke-opacity="0.25"/>
+  <text x="1058" y="244" font-family="Arial,sans-serif" font-size="16" fill="#F0C040" text-anchor="middle" font-weight="bold">Label</text>
+  <text x="1058" y="296" font-family="Georgia,serif" font-size="44" fill="white" text-anchor="middle" font-weight="bold">$99.99</text>
+  <text x="1058" y="318" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">per month</text>
+  <line x1="944" y1="334" x2="1172" y2="334" stroke="#1A1A26" stroke-width="1"/>
+  <text x="962" y="360" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  Unlimited tracks</text>
+  <text x="962" y="386" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  WAV + FLAC + MP3</text>
+  <text x="962" y="412" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  Full analytics suite</text>
+  <text x="962" y="438" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  Unlimited distribution</text>
+  <text x="962" y="464" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  API access</text>
+  <text x="962" y="490" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8">✓  Dedicated support</text>
+  <rect x="944" y="618" width="228" height="40" rx="20" fill="none" stroke="#F0C040" stroke-width="1.5"/>
+  <text x="1058" y="643" font-family="Arial,sans-serif" font-size="14" fill="#F0C040" text-anchor="middle" font-weight="bold">Choose Label</text>
+  <text x="640" y="706" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A" text-anchor="middle">💳 PLANS &amp; PRICING — 4-Tier Subscription with Feature Comparison &amp; Annual Discount</text>
+</svg>

@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Musical Vibe — Feature Presentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;700&display=swap');
+
+  :root {
+    --bg-deep:#050508; --bg-dark:#0A0A0F; --bg-surface:#12121A; --bg-elevated:#1A1A26;
+    --gold:#F0C040; --gold-dim:#C9962D; --gold-shine:#FFE080;
+    --purple:#8B5CF6; --purple-neon:#C084FC; --purple-deep:#1A0A2E;
+    --cyan:#22D3EE; --cyan-neon:#67E8F9;
+    --text:#F4F4F8; --muted:#A0A0B8;
+    --red:#EF4444;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background:var(--bg-deep);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    height:100vh;
+    overflow:hidden;
+  }
+
+  /* ─── SLIDE ENGINE ─────────────────────────────────────────────── */
+  .deck{width:100%;height:100%;position:relative;}
+
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    opacity:0;pointer-events:none;
+    transition:opacity .5s ease;
+  }
+  .slide.active{opacity:1;pointer-events:all;}
+
+  /* ─── PROGRESS BAR ─────────────────────────────────────────────── */
+  #progress-bar{
+    position:fixed;top:0;left:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--purple),var(--cyan));
+    transition:width .4s ease;z-index:999;
+  }
+
+  /* ─── NAVIGATION ───────────────────────────────────────────────── */
+  #nav{
+    position:fixed;bottom:0;left:0;right:0;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 32px;
+    background:rgba(10,10,15,.95);
+    border-top:1px solid rgba(240,192,64,.15);
+    z-index:998;
+  }
+  #nav button{
+    background:none;border:1px solid rgba(240,192,64,.35);
+    color:var(--gold);padding:8px 20px;border-radius:20px;
+    cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;
+    transition:all .2s;
+  }
+  #nav button:hover{background:rgba(240,192,64,.12);}
+  #nav button:disabled{opacity:.3;cursor:default;}
+  #slide-counter{font-size:12px;color:var(--muted);font-family:'Orbitron',monospace;}
+  #dot-nav{display:flex;gap:7px;align-items:center;}
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.2);cursor:pointer;
+    transition:all .25s;border:none;
+  }
+  .dot.active{background:var(--gold);transform:scale(1.3);}
+
+  /* ─── SHARED SLIDE PARTS ───────────────────────────────────────── */
+  .slide-header{
+    padding:28px 56px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid rgba(240,192,64,.1);
+    flex-shrink:0;
+  }
+  .slide-brand{font-family:'Playfair Display',serif;font-size:16px;color:var(--muted);}
+  .slide-brand span{color:var(--gold);}
+  .slide-tag{
+    font-size:11px;font-family:'Orbitron',monospace;letter-spacing:2px;
+    color:var(--cyan);text-transform:uppercase;
+  }
+  .slide-body{flex:1;display:flex;overflow:hidden;padding:0 56px 0;}
+  .slide-footer{height:70px;flex-shrink:0;}
+
+  .badge{
+    display:inline-block;padding:4px 14px;border-radius:12px;
+    font-size:11px;font-weight:600;letter-spacing:.5px;
+    margin-right:8px;margin-bottom:6px;
+  }
+  .badge-gold{background:rgba(240,192,64,.15);color:var(--gold);border:1px solid rgba(240,192,64,.3);}
+  .badge-purple{background:rgba(139,92,246,.15);color:var(--purple-neon);border:1px solid rgba(139,92,246,.3);}
+  .badge-cyan{background:rgba(34,211,238,.15);color:var(--cyan);border:1px solid rgba(34,211,238,.3);}
+  .badge-red{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3);}
+
+  .feature-list{list-style:none;margin-top:12px;}
+  .feature-list li{
+    padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);
+    font-size:14px;color:var(--muted);line-height:1.5;
+  }
+  .feature-list li:last-child{border:none;}
+  .feature-list li::before{content:"→ ";color:var(--gold);}
+
+  .screenshot-panel{
+    flex:1;display:flex;align-items:center;justify-content:center;
+    padding:16px 0 16px 32px;
+  }
+  .screenshot-panel img,.screenshot-panel object{
+    max-width:100%;max-height:100%;
+    border-radius:12px;
+    box-shadow:0 12px 48px rgba(0,0,0,.6),0 0 0 1px rgba(240,192,64,.12);
+    object-fit:contain;
+  }
+  .info-panel{
+    width:38%;padding:24px 0 24px 0;
+    display:flex;flex-direction:column;justify-content:center;
+    flex-shrink:0;
+  }
+  .info-panel h2{
+    font-family:'Playfair Display',serif;
+    font-size:26px;line-height:1.25;
+    margin-bottom:10px;
+  }
+  .info-panel p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+  .stat-card{
+    background:var(--bg-surface);border-radius:10px;padding:14px 16px;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .stat-card .val{font-family:'Orbitron',monospace;font-size:22px;font-weight:700;}
+  .stat-card .lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+
+  /* ─── SLIDE 1: COVER ───────────────────────────────────────────── */
+  #s1{
+    background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(139,92,246,.12) 0%,transparent 70%),
+               var(--bg-deep);
+    justify-content:center;align-items:center;text-align:center;
+  }
+  #s1 .cover-logo{font-family:'Playfair Display',serif;font-size:72px;margin-bottom:16px;}
+  #s1 .cover-logo span{color:var(--gold);}
+  #s1 .cover-sub{font-size:20px;color:var(--muted);margin-bottom:32px;max-width:600px;}
+  #s1 .cover-flow{
+    display:flex;align-items:center;gap:12px;justify-content:center;
+    font-size:15px;margin-bottom:40px;flex-wrap:wrap;
+  }
+  #s1 .cover-flow .step{
+    background:var(--bg-surface);border:1px solid rgba(240,192,64,.2);
+    border-radius:24px;padding:10px 22px;color:var(--text);
+  }
+  #s1 .cover-flow .arrow{color:var(--gold);font-size:20px;}
+  #s1 .badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+
+  /* ─── SLIDE 2: OVERVIEW ─────────────────────────────────────────── */
+  #s2 .overview-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    align-content:center;width:100%;padding:24px 0;
+  }
+  #s2 .ov-card{
+    background:var(--bg-surface);border-radius:14px;padding:24px;
+    border:1px solid rgba(255,255,255,.07);
+    transition:border-color .2s;
+  }
+  #s2 .ov-card:hover{border-color:rgba(240,192,64,.3);}
+  #s2 .ov-card .icon{font-size:32px;margin-bottom:12px;}
+  #s2 .ov-card h3{font-size:16px;margin-bottom:8px;}
+  #s2 .ov-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+  #s2 .ov-card .tech{font-size:11px;color:var(--cyan);margin-top:10px;}
+
+  /* ─── SLIDE: SPLIT (screenshot left, info right) ────────────────── */
+  .split .slide-body{flex-direction:row;gap:0;}
+  .split .screenshot-panel{padding:20px 24px 20px 0;}
+  .split .info-panel{padding-right:0;}
+
+  /* ─── SLIDE: SPLIT-R (info left, screenshot right) ─────────────── */
+  .split-r .slide-body{flex-direction:row-reverse;gap:0;}
+  .split-r .screenshot-panel{padding:20px 0 20px 24px;}
+  .split-r .info-panel{padding-left:0;}
+
+  /* ─── SLIDE: FULL SCREENSHOT ────────────────────────────────────── */
+  .full-ss .slide-body{
+    padding:16px 56px;
+    flex-direction:column;
+    align-items:center;
+  }
+  .full-ss .slide-body img,.full-ss .slide-body object{
+    max-height:calc(100vh - 200px);
+    border-radius:12px;
+    box-shadow:0 16px 64px rgba(0,0,0,.7),0 0 0 1px rgba(240,192,64,.1);
+  }
+
+  /* ─── SLIDE: TECH STACK ─────────────────────────────────────────── */
+  #s15 .tech-cols{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    width:100%;align-content:start;padding:20px 0;
+  }
+  #s15 .tech-col{background:var(--bg-surface);border-radius:12px;padding:20px;}
+  #s15 .tech-col h3{font-size:14px;color:var(--gold);margin-bottom:14px;letter-spacing:.5px;}
+  #s15 .tech-row{
+    display:flex;justify-content:space-between;
+    padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);
+    font-size:13px;
+  }
+  #s15 .tech-row:last-child{border:none;}
+  #s15 .tech-row .t-name{color:var(--text);}
+  #s15 .tech-row .t-ver{color:var(--cyan);font-family:'Orbitron',monospace;font-size:11px;}
+
+  /* ─── SLIDE: ARCHITECTURE ───────────────────────────────────────── */
+  #s16 .arch-body{
+    width:100%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:10px 0;
+  }
+  #s16 .arch-diagram{
+    font-family:'Orbitron',monospace;font-size:13px;
+    background:var(--bg-surface);border-radius:14px;
+    padding:28px 36px;border:1px solid rgba(240,192,64,.15);
+    line-height:2;color:var(--muted);white-space:pre;
+    max-width:860px;width:100%;
+  }
+
+  /* ─── SLIDE: DESIGN SYSTEM ──────────────────────────────────────── */
+  #s17 .ds-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px 0;}
+  #s17 .color-swatch{
+    border-radius:10px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  #s17 .swatch-preview{height:64px;}
+  #s17 .swatch-info{padding:10px 12px;background:var(--bg-surface);}
+  #s17 .swatch-info .name{font-size:12px;color:var(--text);}
+  #s17 .swatch-info .hex{font-size:11px;font-family:'Orbitron',monospace;color:var(--muted);}
+
+  /* ─── SLIDE: CTA ────────────────────────────────────────────────── */
+  #s18{
+    background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(240,192,64,.08) 0%,transparent 70%),var(--bg-deep);
+    justify-content:center;align-items:center;text-align:center;
+  }
+  #s18 h2{font-family:'Playfair Display',serif;font-size:52px;margin-bottom:16px;}
+  #s18 h2 span{color:var(--gold);}
+  #s18 p{font-size:18px;color:var(--muted);margin-bottom:36px;max-width:540px;}
+  #s18 .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  #s18 .btn-gold{
+    background:linear-gradient(135deg,var(--gold),var(--gold-dim));
+    color:#050508;padding:14px 36px;border-radius:28px;
+    font-weight:700;font-size:16px;border:none;cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+  #s18 .btn-ghost{
+    background:transparent;color:var(--gold);
+    padding:14px 36px;border-radius:28px;
+    font-size:16px;border:2px solid rgba(240,192,64,.4);
+    cursor:pointer;font-family:'Inter',sans-serif;
+  }
+  #s18 .flow{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:40px;flex-wrap:wrap;}
+  #s18 .flow-step{
+    background:var(--bg-surface);border:1px solid rgba(240,192,64,.2);
+    border-radius:20px;padding:10px 20px;font-size:14px;
+  }
+  #s18 .flow-arrow{color:var(--gold);font-size:18px;}
+
+  /* ─── KEYBOARD HINT ─────────────────────────────────────────────── */
+  #kbd-hint{
+    position:fixed;top:16px;right:20px;
+    font-size:11px;color:rgba(255,255,255,.25);
+    font-family:'Orbitron',monospace;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div id="kbd-hint">← → SPACE · ESC</div>
+
+<div class="deck">
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 1 · COVER                                               -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide active" id="s1">
+    <div class="cover-logo">♪ Musical<span> Vibe</span></div>
+    <div class="cover-sub">AI-Powered Commercial Music Generation &amp; Distribution Platform</div>
+    <div class="cover-flow">
+      <div class="step">🎙 Record Audio</div><span class="arrow">→</span>
+      <div class="step">🤖 AI Generates</div><span class="arrow">→</span>
+      <div class="step">🌍 Distribute</div><span class="arrow">→</span>
+      <div class="step">💰 Earn Royalties</div>
+    </div>
+    <div class="badges">
+      <span class="badge badge-gold">Vue 3 + TypeScript</span>
+      <span class="badge badge-purple">React Native + Expo</span>
+      <span class="badge badge-cyan">Node.js + MongoDB</span>
+      <span class="badge badge-gold">Stripe Payments</span>
+      <span class="badge badge-purple">150+ Platforms</span>
+      <span class="badge badge-cyan">MIT License</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 2 · PLATFORM OVERVIEW                                   -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="s2">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">Platform Overview</div>
+    </div>
+    <div class="slide-body" style="flex-direction:column;justify-content:center;">
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:6px;">A Full-Stack Music Creation Ecosystem</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">Built as a monorepo — three apps sharing types and design tokens</p>
+      <div class="overview-grid">
+        <div class="ov-card">
+          <div class="icon">🌐</div>
+          <h3>Web Application</h3>
+          <p>Luxury dark SPA — landing page, studio, library, distribution, and subscription management.</p>
+          <div class="tech">Vue 3 · Vite · Pinia · Tailwind · Howler.js</div>
+        </div>
+        <div class="ov-card">
+          <div class="icon">📱</div>
+          <h3>Mobile App</h3>
+          <p>Cross-platform companion app for iOS &amp; Android with the same 4-step studio workflow.</p>
+          <div class="tech">React Native · Expo · Zustand · expo-av</div>
+        </div>
+        <div class="ov-card">
+          <div class="icon">⚙️</div>
+          <h3>Backend API</h3>
+          <p>REST API handling auth, generation jobs, file storage, Stripe payments, and distribution.</p>
+          <div class="tech">Node.js · Express · MongoDB · Stripe · AWS S3</div>
+        </div>
+      </div>
+      <div class="stat-grid" style="grid-template-columns:repeat(4,1fr);margin-top:20px;">
+        <div class="stat-card"><div class="val" style="color:var(--gold);">2M+</div><div class="lbl">Tracks Generated</div></div>
+        <div class="stat-card"><div class="val" style="color:var(--purple-neon);">500K</div><div class="lbl">Active Creators</div></div>
+        <div class="stat-card"><div class="val" style="color:var(--cyan);">150+</div><div class="lbl">Streaming Platforms</div></div>
+        <div class="stat-card"><div class="val" style="color:var(--gold);">$12M+</div><div class="lbl">Paid to Artists</div></div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 3 · LANDING PAGE                                        -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split" id="s3">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🏠 Landing Page</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/01-landing-page.svg" alt="Landing Page"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-gold">Public Page</span>
+        <h2>The Gateway to <span style="color:var(--gold)">Musical Vibe</span></h2>
+        <p>A luxury-dark marketing page that converts visitors into creators — animated waveform hero, live stats, genre showcase, and full pricing preview.</p>
+        <ul class="feature-list">
+          <li>Animated waveform bars — purple → cyan → gold gradient</li>
+          <li>Live stat counters: 2M+ tracks · 500K creators · 150+ platforms</li>
+          <li>10-genre showcase grid with hover gradients</li>
+          <li>8-platform distribution preview (Spotify, Apple Music…)</li>
+          <li>3-step workflow diagram: Record → Generate → Distribute</li>
+          <li>Testimonials carousel with 5-star ratings</li>
+          <li>Full pricing section with monthly/annual toggle</li>
+          <li>Scroll-triggered <code>fade-in-up</code> animations via IntersectionObserver</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 4 · AUTHENTICATION                                      -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split-r" id="s4">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🔐 Authentication</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/02-authentication.svg" alt="Authentication"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-cyan">JWT · bcrypt</span>
+        <h2>Secure <span style="color:var(--cyan)">Onboarding</span></h2>
+        <p>Glass-morphism login and registration cards with gold focus glows. JWT access tokens (24h) stored in localStorage.</p>
+        <ul class="feature-list">
+          <li>Email + password login with gold focus-glow border</li>
+          <li>Registration: Display Name · Email · Password (min 8)</li>
+          <li>bcrypt hashing — 12 salt rounds on the backend</li>
+          <li>Auto-login after successful registration</li>
+          <li>Forgot password recovery link</li>
+          <li>Social login slots — Google &amp; GitHub</li>
+          <li>Vue Router guards redirect unauthenticated users</li>
+          <li>Axios interceptors auto-attach <code>Bearer &lt;token&gt;</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 5 · DASHBOARD                                           -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split" id="s5">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">📊 Dashboard</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/03-dashboard.svg" alt="Dashboard"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-gold">Authenticated</span><span class="badge badge-purple">Pinia Store</span>
+        <h2>Your Music <span style="color:var(--gold)">Command Center</span></h2>
+        <p>Sidebar layout with animated stat cards, recent tracks, and quick-action shortcuts for every creator workflow.</p>
+        <ul class="feature-list">
+          <li>4 animated stat cards: Tracks · Streams · Revenue · Distributions</li>
+          <li>Recent tracks list — title, genre, date, status badge</li>
+          <li>Status badges: Ready (cyan) · Generating (purple) · Failed (red)</li>
+          <li>Quick Actions: Studio · Distribute · Download · Plans</li>
+          <li>Collapsible sidebar with active-link gold highlight</li>
+          <li>Personalized welcome greeting with username</li>
+          <li>Skeleton loading states while data fetches</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 6 · STUDIO STEP 1                                       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split-r" id="s6">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🎙 Studio — Step 1 of 4</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/04-studio-record.svg" alt="Studio Record"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-red">Recording</span><span class="badge badge-cyan">Web Audio API</span>
+        <h2>Record Your <span style="color:var(--red)">Audio</span></h2>
+        <p>Full-screen recording interface powered by the Web Audio API &amp; MediaRecorder — with live waveform visualization.</p>
+        <ul class="feature-list">
+          <li><code>navigator.mediaDevices.getUserMedia()</code> → <code>MediaRecorder</code></li>
+          <li>Real-time FFT analysis via <code>AnalyserNode</code> → HTML5 Canvas</li>
+          <li>Live waveform: purple → cyan → gold gradient</li>
+          <li>3 concentric red pulse rings animate during recording</li>
+          <li>Digital timer <code>MM:SS</code> turns red when active</li>
+          <li>Outputs <code>Blob</code> (audio/webm) on stop</li>
+          <li>Mobile: Expo AV with OS permission handling</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 7 · STUDIO STEP 2                                       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split" id="s7">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🎛 Studio — Step 2 of 4</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/05-studio-style.svg" alt="Studio Style"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-purple">Style Selection</span>
+        <h2>Customize Your <span style="color:var(--purple-neon)">Sound</span></h2>
+        <p>Complete creative control — 8 genres, 6 moods, 3 tempos, 4 production styles, and a continuous energy slider.</p>
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:var(--bg-surface);border-radius:8px;padding:12px;">
+            <div style="font-size:11px;color:var(--gold);margin-bottom:6px;">GENRE (8)</div>
+            <div style="font-size:12px;color:var(--muted);">Pop · Rock · Jazz · Classical · Hip-Hop · Electronic · R&amp;B · Lo-Fi</div>
+          </div>
+          <div style="background:var(--bg-surface);border-radius:8px;padding:12px;">
+            <div style="font-size:11px;color:var(--purple-neon);margin-bottom:6px;">MOOD (up to 3)</div>
+            <div style="font-size:12px;color:var(--muted);">Happy · Energetic · Calm · Epic · Romantic · Dark</div>
+          </div>
+          <div style="background:var(--bg-surface);border-radius:8px;padding:12px;">
+            <div style="font-size:11px;color:var(--cyan);margin-bottom:6px;">TEMPO</div>
+            <div style="font-size:12px;color:var(--muted);">Slow · Medium · Fast</div>
+          </div>
+          <div style="background:var(--bg-surface);border-radius:8px;padding:12px;">
+            <div style="font-size:11px;color:var(--gold);margin-bottom:6px;">PRODUCTION STYLE</div>
+            <div style="font-size:12px;color:var(--muted);">Acoustic · Electronic · Orchestral · Hybrid</div>
+          </div>
+        </div>
+        <ul class="feature-list" style="margin-top:12px;">
+          <li>Energy Level: 0–100% gold gradient slider</li>
+          <li>All options serialize to <code>GenerationParams</code> TypeScript object</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 8 · STUDIO STEP 3                                       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split-r" id="s8">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">⚡ Studio — Step 3 of 4</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/06-studio-generating.svg" alt="AI Generating"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-purple">AI Generation</span><span class="badge badge-cyan">Polling</span>
+        <h2>AI <span style="color:var(--purple-neon)">Composing</span> Your Track</h2>
+        <p>Orbiting music note animation, gradient orb, live progress bar, and animated EQ bars — while the backend processes through 6 stages.</p>
+        <ul class="feature-list">
+          <li>POST <code>/api/v1/generation/generate</code> → creates <code>GenerationJob</code></li>
+          <li>Client polls every <strong>2 seconds</strong> via <code>generation.store.ts</code></li>
+          <li>Stage 1–6: Analyzing → Composing → Arranging → Mixing → Effects → Finalizing</li>
+          <li>Central gradient orb: purple → cyan → gold</li>
+          <li>Dashed orbit rings with floating ♫ ♪ ♩ notes</li>
+          <li>15 EQ bars animate with <code>eq-bar</code> CSS keyframes</li>
+          <li>Percentage counter in Orbitron font (cyan glow)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 9 · STUDIO STEP 4                                       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split" id="s9">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🎧 Studio — Step 4 of 4</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/07-studio-preview.svg" alt="Studio Preview"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-gold">Track Ready</span><span class="badge badge-cyan">Howler.js</span>
+        <h2>Preview &amp; <span style="color:var(--gold)">Take Action</span></h2>
+        <p>Complete track player with waveform scrubber, BPM/key metadata, and immediate download or distribution options.</p>
+        <ul class="feature-list">
+          <li>Album art: purple→cyan gradient with ♫ icon</li>
+          <li>Metadata badges: <strong>128 BPM · C Major · 3:42 min</strong></li>
+          <li>Waveform scrubber from pre-computed <code>waveformData[]</code></li>
+          <li>Playhead synced to Howler.js <code>currentTime</code></li>
+          <li>🎙 Record Again — resets to Step 1</li>
+          <li>⬇ Download MP3 — 1-hour signed S3 URL</li>
+          <li>🌍 Distribute Now — launches distribution flow</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 10 · LIBRARY                                            -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split-r" id="s10">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">📚 Library</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/08-library.svg" alt="Library"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-gold">Track Management</span>
+        <h2>Your Music <span style="color:var(--cyan)">Collection</span></h2>
+        <p>Searchable, filterable track grid with per-track controls, waveform thumbnails, streaming stats, and a persistent global audio player.</p>
+        <ul class="feature-list">
+          <li>Play/Pause per track with gold gradient button</li>
+          <li>Mini waveform visualization (pre-computed data)</li>
+          <li>Stream count · download count · distribution status</li>
+          <li>Actions: ⬇ Download · 🌍 Distribute · 🗑 Delete</li>
+          <li>Search input (debounced) + status filter dropdown</li>
+          <li>Global Howler.js player — persistent bottom bar</li>
+          <li>Seek scrubber · Volume slider · MM:SS display (Orbitron)</li>
+          <li>DELETE cleans up S3 objects + MongoDB document</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 11 · DISTRIBUTION                                       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split" id="s11">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🌍 Distribution</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/09-distribution.svg" alt="Distribution"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-cyan">$1.99/platform</span><span class="badge badge-gold">Stripe</span>
+        <h2>Publish to <span style="color:var(--cyan)">the World</span></h2>
+        <p>3-step modal flow: select track → pick platforms → Stripe checkout. Live on 8 major DSPs within 24–48 hours.</p>
+        <ul class="feature-list">
+          <li>8 platforms: Spotify · Apple Music · YouTube Music · Amazon Music · Tidal · Deezer · Pandora · SoundCloud</li>
+          <li>$1.99 per platform — pay only for what you need</li>
+          <li>Live pricing: <code>n platforms × $1.99 = total</code></li>
+          <li>Stripe PaymentIntent → clientSecret → Stripe.js confirm</li>
+          <li>Webhook updates distribution status on success</li>
+          <li>💰 100% royalties kept by the creator</li>
+          <li>Live in 24–48 hours after payment confirmed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 12 · PLANS & PRICING                                    -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split-r" id="s12">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">💳 Plans &amp; Pricing</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/10-plans-pricing.svg" alt="Plans"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-gold">Stripe Subscriptions</span>
+        <h2>Flexible <span style="color:var(--gold)">Creator Tiers</span></h2>
+        <p>Monthly/annual billing (save 20%), four plan cards with feature checklists, and a highlighted Pro tier.</p>
+        <div style="margin-top:12px;">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+            <div style="background:var(--bg-surface);border-radius:8px;padding:10px;text-align:center;">
+              <div style="color:var(--muted);font-size:11px;">FREE</div>
+              <div style="font-size:18px;font-weight:700;color:var(--text);">$0</div>
+              <div style="font-size:10px;color:var(--muted);">3 tracks/mo</div>
+            </div>
+            <div style="background:var(--bg-surface);border-radius:8px;padding:10px;text-align:center;border:1px solid rgba(240,192,64,.3);">
+              <div style="color:var(--gold);font-size:11px;">CREATOR</div>
+              <div style="font-size:18px;font-weight:700;color:var(--gold);">$9.99</div>
+              <div style="font-size:10px;color:var(--muted);">15 tracks/mo</div>
+            </div>
+            <div style="background:var(--purple-deep);border-radius:8px;padding:10px;text-align:center;border:2px solid var(--purple);">
+              <div style="color:var(--purple-neon);font-size:11px;">PRO ✨</div>
+              <div style="font-size:18px;font-weight:700;color:white;">$29.99</div>
+              <div style="font-size:10px;color:var(--muted);">60 tracks/mo</div>
+            </div>
+            <div style="background:var(--bg-surface);border-radius:8px;padding:10px;text-align:center;">
+              <div style="color:var(--gold);font-size:11px;">LABEL</div>
+              <div style="font-size:18px;font-weight:700;color:var(--text);">$99.99</div>
+              <div style="font-size:10px;color:var(--muted);">Unlimited</div>
+            </div>
+          </div>
+        </div>
+        <ul class="feature-list" style="margin-top:14px;">
+          <li>Annual billing toggle saves 20% on all paid plans</li>
+          <li>Pro: FLAC + WAV downloads · Priority generation · 10 slots</li>
+          <li>Label: API access · Unlimited everything · Dedicated support</li>
+          <li>Stripe webhooks handle subscription lifecycle events</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 13 · MOBILE APP                                         -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide split" id="s13">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">📱 Mobile App</div>
+    </div>
+    <div class="slide-body">
+      <div class="screenshot-panel">
+        <img src="../Screenshot/11-mobile-app.svg" alt="Mobile App"/>
+      </div>
+      <div class="info-panel">
+        <span class="badge badge-cyan">React Native</span><span class="badge badge-purple">Expo</span>
+        <h2>The Full Platform in <span style="color:var(--cyan)">Your Pocket</span></h2>
+        <p>iOS &amp; Android app with the same luxury dark aesthetic, bottom tab navigation, and 4-step studio workflow.</p>
+        <ul class="feature-list">
+          <li>🏠 Home — animated floating notes · genre grid · how-it-works cards</li>
+          <li>🎙 Studio — 120×120 mic button · pulse rings · EQ bars · 4-step flow</li>
+          <li>📚 Library — track cards · stats banner · gradient covers</li>
+          <li>👤 Profile — avatar · plan badge · menu items · sign out</li>
+          <li>💳 Plans — plan selector · Stripe checkout integration</li>
+          <li>Bottom tab bar with raised center Studio button</li>
+          <li>expo-av for recording · Expo Secure Store for tokens</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 14 · DESIGN SYSTEM                                      -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="s17">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🎨 Design System</div>
+    </div>
+    <div class="slide-body" style="flex-direction:column;justify-content:center;padding-top:16px;">
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:6px;">Luxury Dark Theme</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">Deep black backgrounds · Gold CTAs · Purple secondary · Cyan waveforms · Glassmorphism cards</p>
+      <div class="ds-grid">
+        <div class="color-swatch"><div class="swatch-preview" style="background:#050508;"></div><div class="swatch-info"><div class="name">Deep Black</div><div class="hex">#050508</div></div></div>
+        <div class="color-swatch"><div class="swatch-preview" style="background:linear-gradient(135deg,#F0C040,#C9962D);"></div><div class="swatch-info"><div class="name">Gold (Primary)</div><div class="hex">#F0C040</div></div></div>
+        <div class="color-swatch"><div class="swatch-preview" style="background:linear-gradient(135deg,#8B5CF6,#C084FC);"></div><div class="swatch-info"><div class="name">Purple (Accent)</div><div class="hex">#8B5CF6</div></div></div>
+        <div class="color-swatch"><div class="swatch-preview" style="background:linear-gradient(135deg,#22D3EE,#67E8F9);"></div><div class="swatch-info"><div class="name">Cyan (Tech)</div><div class="hex">#22D3EE</div></div></div>
+      </div>
+      <div style="margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div style="background:var(--bg-surface);border-radius:10px;padding:16px;">
+          <div style="font-size:11px;color:var(--gold);margin-bottom:10px;letter-spacing:1px;">TYPOGRAPHY</div>
+          <div style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:6px;">Playfair Display</div>
+          <div style="font-size:14px;color:var(--muted);">Inter — body text</div>
+          <div style="font-family:'Orbitron',monospace;font-size:14px;color:var(--cyan);margin-top:6px;">Orbitron 128BPM</div>
+        </div>
+        <div style="background:var(--bg-surface);border-radius:10px;padding:16px;">
+          <div style="font-size:11px;color:var(--purple-neon);margin-bottom:10px;letter-spacing:1px;">GLASS CARD</div>
+          <div style="background:rgba(26,26,38,.7);backdrop-filter:blur(20px);border:1px solid rgba(240,192,64,.12);border-radius:8px;padding:12px;font-size:12px;color:var(--muted);">backdrop-filter: blur(20px)<br/>border: rgba(gold, 0.12)<br/>shadow: 0 8px 32px rgba(0,0,0,.5)</div>
+        </div>
+        <div style="background:var(--bg-surface);border-radius:10px;padding:16px;">
+          <div style="font-size:11px;color:var(--cyan);margin-bottom:10px;letter-spacing:1px;">ANIMATIONS</div>
+          <div style="font-size:12px;color:var(--muted);line-height:2;">floatUp · pulseGlow<br/>eqBar · waveformPulse<br/>fadeInUp · shimmer<br/>orbit · spin-slow</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 15 · TECH STACK                                         -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="s15">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🛠 Tech Stack</div>
+    </div>
+    <div class="slide-body" style="flex-direction:column;justify-content:center;">
+      <div class="tech-cols">
+        <div class="tech-col">
+          <h3>🌐 WEB APP</h3>
+          <div class="tech-row"><span class="t-name">Vue 3 (Composition API)</span><span class="t-ver">3.5</span></div>
+          <div class="tech-row"><span class="t-name">Vite</span><span class="t-ver">5.4</span></div>
+          <div class="tech-row"><span class="t-name">TypeScript</span><span class="t-ver">5.5</span></div>
+          <div class="tech-row"><span class="t-name">Pinia</span><span class="t-ver">2.2</span></div>
+          <div class="tech-row"><span class="t-name">Vue Router</span><span class="t-ver">4.4</span></div>
+          <div class="tech-row"><span class="t-name">Tailwind CSS</span><span class="t-ver">3.4</span></div>
+          <div class="tech-row"><span class="t-name">Howler.js</span><span class="t-ver">2.2.4</span></div>
+          <div class="tech-row"><span class="t-name">Axios</span><span class="t-ver">1.7</span></div>
+          <div class="tech-row"><span class="t-name">GSAP</span><span class="t-ver">3.12</span></div>
+          <div class="tech-row"><span class="t-name">Vitest</span><span class="t-ver">2.0</span></div>
+        </div>
+        <div class="tech-col">
+          <h3>⚙️ BACKEND</h3>
+          <div class="tech-row"><span class="t-name">Node.js</span><span class="t-ver">≥20</span></div>
+          <div class="tech-row"><span class="t-name">Express</span><span class="t-ver">4.19</span></div>
+          <div class="tech-row"><span class="t-name">TypeScript</span><span class="t-ver">5.5</span></div>
+          <div class="tech-row"><span class="t-name">MongoDB + Mongoose</span><span class="t-ver">8.0</span></div>
+          <div class="tech-row"><span class="t-name">JWT + bcryptjs</span><span class="t-ver">9.0</span></div>
+          <div class="tech-row"><span class="t-name">Stripe SDK</span><span class="t-ver">16.0</span></div>
+          <div class="tech-row"><span class="t-name">AWS S3 SDK v3</span><span class="t-ver">3.x</span></div>
+          <div class="tech-row"><span class="t-name">BullMQ + Redis</span><span class="t-ver">5.0</span></div>
+          <div class="tech-row"><span class="t-name">Jest + Supertest</span><span class="t-ver">30.3</span></div>
+          <div class="tech-row"><span class="t-name">tsx watch</span><span class="t-ver">—</span></div>
+        </div>
+        <div class="tech-col">
+          <h3>📱 MOBILE</h3>
+          <div class="tech-row"><span class="t-name">React Native</span><span class="t-ver">0.74</span></div>
+          <div class="tech-row"><span class="t-name">Expo</span><span class="t-ver">51</span></div>
+          <div class="tech-row"><span class="t-name">TypeScript</span><span class="t-ver">5.5</span></div>
+          <div class="tech-row"><span class="t-name">Zustand</span><span class="t-ver">4.5</span></div>
+          <div class="tech-row"><span class="t-name">React Navigation</span><span class="t-ver">6.x</span></div>
+          <div class="tech-row"><span class="t-name">Expo AV</span><span class="t-ver">14.0</span></div>
+          <div class="tech-row"><span class="t-name">Stripe RN</span><span class="t-ver">0.38</span></div>
+          <div class="tech-row"><span class="t-name">Lottie RN</span><span class="t-ver">6.7</span></div>
+          <div class="tech-row"><span class="t-name">Expo Secure Store</span><span class="t-ver">13.0</span></div>
+          <div class="tech-row"><span class="t-name">EAS Build</span><span class="t-ver">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 16 · ARCHITECTURE                                       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="s16">
+    <div class="slide-header">
+      <div class="slide-brand">♪ Musical <span>Vibe</span></div>
+      <div class="slide-tag">🏗 Architecture &amp; Data Flow</div>
+    </div>
+    <div class="slide-body arch-body" style="flex-direction:column;justify-content:center;align-items:center;">
+      <div class="arch-diagram"><span style="color:var(--gold)">🎙 Record Audio</span>  →  Web Audio API + MediaRecorder
+         ↓
+<span style="color:var(--purple-neon)">📤 Upload</span>      →  POST /api/v1/generation/upload  →  { trackId }
+         ↓
+<span style="color:var(--cyan)">🎛 Style</span>       →  GenerationParams { genre, mood, tempo, style, energy }
+         ↓
+<span style="color:var(--gold)">🚀 Generate</span>    →  POST /api/v1/generation/generate  →  { jobId }
+         ↓
+<span style="color:var(--purple-neon)">🔄 Poll</span>        →  GET /api/v1/generation/jobs/:id  every 2s
+         ↓
+<span style="color:var(--cyan)">✅ Ready</span>       →  Track.status = 'ready'  →  added to Library
+         ↓
+<span style="color:var(--gold)">💸 Distribute</span>  →  POST /payments/distribution-checkout  →  Stripe PaymentIntent
+         ↓
+<span style="color:#1DB954)">🌍 Live</span>        →  Spotify · Apple Music · YouTube Music · 150+ platforms</div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SLIDE 17 · CTA                                                -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section class="slide" id="s18">
+    <h2>Ready to <span>Create?</span></h2>
+    <p>Start free · No credit card · 3 AI tracks included</p>
+    <div class="cta-btns">
+      <button class="btn-gold">🎙 Start Recording Free</button>
+      <button class="btn-ghost">⭐ Star on GitHub</button>
+    </div>
+    <div class="flow" style="margin-top:40px;">
+      <div class="flow-step">🎙 Record Audio</div><span class="flow-arrow">→</span>
+      <div class="flow-step">🤖 AI Generates</div><span class="flow-arrow">→</span>
+      <div class="flow-step">🌍 Distribute</div><span class="flow-arrow">→</span>
+      <div class="flow-step">💰 Earn Royalties</div>
+    </div>
+    <div style="margin-top:32px;font-size:13px;color:rgba(255,255,255,.2);font-family:'Orbitron',monospace;">
+      Vue 3 · React Native · Node.js · MongoDB · Stripe · TypeScript
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+<!-- ─── NAVIGATION ──────────────────────────────────────────────── -->
+<div id="nav">
+  <button id="btn-prev" onclick="go(-1)" disabled>← Prev</button>
+  <div id="dot-nav"></div>
+  <span id="slide-counter">1 / 17</span>
+  <button id="btn-next" onclick="go(1)">Next →</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total  = slides.length;
+  let   cur    = 0;
+
+  const dotNav = document.getElementById('dot-nav');
+  slides.forEach((_,i) => {
+    const b = document.createElement('button');
+    b.className = 'dot' + (i===0?' active':'');
+    b.onclick   = () => goTo(i);
+    dotNav.appendChild(b);
+  });
+
+  function goTo(n){
+    slides[cur].classList.remove('active');
+    dotNav.children[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(n, total-1));
+    slides[cur].classList.add('active');
+    dotNav.children[cur].classList.add('active');
+    document.getElementById('slide-counter').textContent = (cur+1)+' / '+total;
+    document.getElementById('btn-prev').disabled = cur===0;
+    document.getElementById('btn-next').disabled = cur===total-1;
+    document.getElementById('progress-bar').style.width = ((cur+1)/total*100)+'%';
+  }
+
+  function go(d){ goTo(cur+d); }
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key===' ') go(1);
+    if(e.key==='ArrowLeft')  go(-1);
+    if(e.key==='Escape')     goTo(0);
+  });
+
+  // Init progress bar
+  document.getElementById('progress-bar').style.width = (1/total*100)+'%';
+</script>
+</body>
+</html>

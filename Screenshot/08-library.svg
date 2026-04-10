@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050508"/>
+      <stop offset="100%" style="stop-color:#0A0A14"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="cover1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6"/>
+      <stop offset="100%" style="stop-color:#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="cover2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8B5CF6"/>
+      <stop offset="50%" style="stop-color:#22D3EE"/>
+      <stop offset="100%" style="stop-color:#F0C040"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="240" height="720" fill="#0A0A0F" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.15"/>
+  <text x="28" y="46" font-family="Georgia,serif" font-size="20" fill="white" font-weight="bold">♪ Musical<tspan fill="#F0C040"> Vibe</tspan></text>
+  <text x="44" y="96" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">📊 Dashboard</text>
+  <text x="44" y="136" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">🎙 Studio</text>
+  <rect x="12" y="148" width="216" height="40" rx="8" fill="#F0C040" fill-opacity="0.12" stroke="#F0C040" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="44" y="173" font-family="Arial,sans-serif" font-size="14" fill="#F0C040">📚 Library</text>
+  <text x="44" y="213" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">🌍 Distribute</text>
+  <!-- Top Bar -->
+  <rect x="240" y="0" width="1040" height="60" fill="#0A0A0F" fill-opacity="0.8"/>
+  <text x="280" y="36" font-family="Arial,sans-serif" font-size="18" fill="white" font-weight="bold">My Library  <tspan fill="#A0A0B8" font-size="14">47 tracks</tspan></text>
+  <rect x="1100" y="12" width="130" height="36" rx="18" fill="url(#gold)"/>
+  <text x="1165" y="35" font-family="Arial,sans-serif" font-size="13" fill="#050508" text-anchor="middle" font-weight="bold">+ New Track</text>
+  <!-- Search & Filter Bar -->
+  <rect x="280" y="76" width="520" height="44" rx="10" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="310" y="103" font-family="Arial,sans-serif" font-size="14" fill="#3A3A5A">🔍  Search tracks...</text>
+  <rect x="816" y="76" width="200" height="44" rx="10" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="916" y="103" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8" text-anchor="middle">Filter: All Status ▾</text>
+  <!-- Track 1 -->
+  <rect x="280" y="136" width="960" height="96" rx="12" fill="#12121A" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.2"/>
+  <!-- Play button -->
+  <circle cx="326" cy="184" r="24" fill="url(#gold)"/>
+  <text x="328" y="190" font-family="Arial,sans-serif" font-size="18" fill="#050508" text-anchor="middle">▶</text>
+  <!-- Cover -->
+  <rect x="364" y="152" width="64" height="64" rx="10" fill="url(#cover1)"/>
+  <text x="396" y="190" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">♫</text>
+  <!-- Info -->
+  <text x="450" y="174" font-family="Arial,sans-serif" font-size="16" fill="#F4F4F8" font-weight="bold">Midnight Groove</text>
+  <text x="450" y="196" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8">Electronic · 128 BPM · Jan 10, 2026</text>
+  <!-- Waveform mini -->
+  <g transform="translate(450,206)">
+    <rect x="0" y="8" width="4" height="12" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="8" y="3" width="4" height="22" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="16" y="0" width="4" height="28" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="24" y="5" width="4" height="18" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="32" y="1" width="4" height="26" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="40" y="8" width="4" height="12" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="48" y="4" width="4" height="20" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="56" y="0" width="4" height="28" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="64" y="7" width="4" height="14" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="72" y="2" width="4" height="24" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="80" y="5" width="4" height="18" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="88" y="0" width="4" height="28" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="96" y="9" width="4" height="10" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="104" y="3" width="4" height="22" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="112" y="1" width="4" height="26" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="120" y="6" width="4" height="16" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="128" y="0" width="4" height="28" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="136" y="4" width="4" height="20" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="144" y="8" width="4" height="12" rx="2" fill="url(#wave)" opacity="0.8"/>
+    <rect x="152" y="2" width="4" height="24" rx="2" fill="url(#wave)" opacity="0.8"/>
+  </g>
+  <!-- Stats -->
+  <text x="820" y="177" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">▶ 4,820 streams</text>
+  <text x="820" y="197" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">⬇ 312 downloads</text>
+  <text x="820" y="217" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE">🌍 Distributed</text>
+  <!-- Status -->
+  <rect x="980" y="160" width="70" height="26" rx="13" fill="#22D3EE" fill-opacity="0.15"/>
+  <text x="1015" y="177" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE" text-anchor="middle">✓ Ready</text>
+  <!-- Actions -->
+  <text x="1100" y="177" font-family="Arial,sans-serif" font-size="18" fill="#A0A0B8" text-anchor="middle">⬇</text>
+  <text x="1150" y="177" font-family="Arial,sans-serif" font-size="18" fill="#A0A0B8" text-anchor="middle">🌍</text>
+  <text x="1200" y="177" font-family="Arial,sans-serif" font-size="18" fill="#EF4444" text-anchor="middle">🗑</text>
+  <!-- Track 2 -->
+  <rect x="280" y="244" width="960" height="96" rx="12" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <circle cx="326" cy="292" r="24" fill="url(#cover2)"/>
+  <text x="328" y="298" font-family="Arial,sans-serif" font-size="18" fill="#050508" text-anchor="middle">▶</text>
+  <rect x="364" y="260" width="64" height="64" rx="10" fill="url(#cover2)"/>
+  <text x="396" y="298" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">♪</text>
+  <text x="450" y="282" font-family="Arial,sans-serif" font-size="16" fill="#F4F4F8" font-weight="bold">Golden Sunrise</text>
+  <text x="450" y="304" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8">Jazz · 95 BPM · Jan 8, 2026</text>
+  <rect x="980" y="268" width="70" height="26" rx="13" fill="#22D3EE" fill-opacity="0.15"/>
+  <text x="1015" y="285" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE" text-anchor="middle">✓ Ready</text>
+  <!-- Track 3 -->
+  <rect x="280" y="352" width="960" height="96" rx="12" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <circle cx="326" cy="400" r="24" fill="#2A2A3A"/>
+  <text x="328" y="406" font-family="Arial,sans-serif" font-size="18" fill="#A0A0B8" text-anchor="middle">▶</text>
+  <rect x="364" y="368" width="64" height="64" rx="10" fill="#1A1A26"/>
+  <text x="396" y="406" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">♩</text>
+  <text x="450" y="390" font-family="Arial,sans-serif" font-size="16" fill="#F4F4F8" font-weight="bold">Storm Bringer</text>
+  <text x="450" y="412" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8">Rock · 145 BPM · Jan 5, 2026</text>
+  <rect x="980" y="376" width="90" height="26" rx="13" fill="#8B5CF6" fill-opacity="0.2"/>
+  <text x="1025" y="393" font-family="Arial,sans-serif" font-size="12" fill="#8B5CF6" text-anchor="middle">⏳ Generating</text>
+  <!-- Track 4 -->
+  <rect x="280" y="460" width="960" height="96" rx="12" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <circle cx="326" cy="508" r="24" fill="url(#cover1)"/>
+  <text x="328" y="514" font-family="Arial,sans-serif" font-size="18" fill="#050508" text-anchor="middle">▶</text>
+  <rect x="364" y="476" width="64" height="64" rx="10" fill="#2A1A3A"/>
+  <text x="396" y="514" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">♬</text>
+  <text x="450" y="498" font-family="Arial,sans-serif" font-size="16" fill="#F4F4F8" font-weight="bold">Neon Dreams</text>
+  <text x="450" y="520" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8">Ambient · 80 BPM · Jan 3, 2026</text>
+  <rect x="980" y="484" width="70" height="26" rx="13" fill="#22D3EE" fill-opacity="0.15"/>
+  <text x="1015" y="501" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE" text-anchor="middle">✓ Ready</text>
+  <!-- Global Player Bar -->
+  <rect x="240" y="650" width="1040" height="70" fill="#0D0D18" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.3"/>
+  <rect x="258" y="664" width="42" height="42" rx="8" fill="url(#cover1)"/>
+  <text x="279" y="690" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">♫</text>
+  <text x="318" y="676" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8" font-weight="bold">Midnight Groove</text>
+  <text x="318" y="694" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">Electronic · 128 BPM</text>
+  <circle cx="760" cy="685" r="20" fill="url(#gold)"/>
+  <text x="761" y="691" font-family="Arial,sans-serif" font-size="16" fill="#050508" text-anchor="middle">⏸</text>
+  <rect x="680" y="695" width="160" height="4" rx="2" fill="#1A1A26"/>
+  <rect x="680" y="695" width="96" height="4" rx="2" fill="url(#gold)"/>
+  <text x="660" y="700" font-family="Courier New,monospace" font-size="11" fill="#A0A0B8">1:22</text>
+  <text x="852" y="700" font-family="Courier New,monospace" font-size="11" fill="#A0A0B8">3:42</text>
+  <text x="760" y="706" font-family="Arial,sans-serif" font-size="0" fill="#3A3A5A" text-anchor="middle"/>
+  <text x="760" y="718" font-family="Arial,sans-serif" font-size="11" fill="#3A3A5A" text-anchor="middle">📚 LIBRARY — Track Management with Global Audio Player, Search &amp; Filters</text>
+</svg>

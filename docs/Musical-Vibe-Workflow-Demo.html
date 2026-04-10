@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Musical Vibe — Workflow Demo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;700&display=swap');
+
+  :root{
+    --bg:#050508;--surface:#12121A;--elevated:#1A1A26;
+    --gold:#F0C040;--gold2:#C9962D;
+    --purple:#8B5CF6;--purple-neon:#C084FC;
+    --cyan:#22D3EE;--red:#EF4444;
+    --text:#F4F4F8;--muted:#A0A0B8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#000;color:var(--text);font-family:'Inter',sans-serif;height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+
+  /* ═══════════════════════════════════════════
+     HEADER
+  ═══════════════════════════════════════════ */
+  #header{
+    background:rgba(5,5,8,.95);
+    border-bottom:1px solid rgba(240,192,64,.15);
+    padding:10px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-shrink:0;
+  }
+  #header .brand{font-family:'Playfair Display',serif;font-size:18px;}
+  #header .brand span{color:var(--gold);}
+  #header .chapter-title{font-size:13px;color:var(--muted);}
+  #header .scene-badge{
+    font-family:'Orbitron',monospace;font-size:11px;
+    color:var(--cyan);background:rgba(34,211,238,.1);
+    border:1px solid rgba(34,211,238,.3);
+    padding:4px 12px;border-radius:10px;
+  }
+
+  /* ═══════════════════════════════════════════
+     MAIN VIEWPORT
+  ═══════════════════════════════════════════ */
+  #viewport{
+    flex:1;position:relative;overflow:hidden;
+    background:var(--bg);
+  }
+
+  /* ─── SCENES ─────────────────────────────── */
+  .scene{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;
+    transition:opacity .6s ease;
+    pointer-events:none;
+  }
+  .scene.active{opacity:1;pointer-events:all;}
+
+  /* screenshot fills most of viewport */
+  .scene-img{
+    max-height:calc(100vh - 200px);
+    max-width:calc(100vw - 200px);
+    border-radius:10px;
+    box-shadow:0 20px 80px rgba(0,0,0,.8),0 0 0 1px rgba(240,192,64,.1);
+    display:block;
+  }
+
+  /* narration overlay ribbon */
+  .narration{
+    position:absolute;bottom:0;left:0;right:0;
+    padding:20px 48px;
+    background:linear-gradient(transparent,rgba(5,5,8,.97));
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .narration .step-label{
+    font-family:'Orbitron',monospace;font-size:10px;
+    letter-spacing:2px;color:var(--gold);text-transform:uppercase;
+  }
+  .narration .step-text{
+    font-size:15px;color:var(--text);max-width:780px;line-height:1.6;
+  }
+  .narration .step-sub{font-size:12px;color:var(--muted);}
+
+  /* animated cursor dot */
+  .cursor{
+    width:20px;height:20px;border-radius:50%;
+    background:rgba(240,192,64,.8);
+    position:absolute;pointer-events:none;
+    box-shadow:0 0 12px rgba(240,192,64,.6),0 0 24px rgba(240,192,64,.3);
+    transform:translate(-50%,-50%);
+    transition:left 1.2s cubic-bezier(.4,0,.2,1),top 1.2s cubic-bezier(.4,0,.2,1),opacity .3s;
+    z-index:50;
+  }
+  .cursor::after{
+    content:'';position:absolute;inset:-6px;border-radius:50%;
+    border:2px solid rgba(240,192,64,.4);animation:cursorPing 1.5s infinite;
+  }
+  @keyframes cursorPing{0%{transform:scale(1);opacity:.7;}100%{transform:scale(2.2);opacity:0;}}
+
+  /* click ripple */
+  .click-ripple{
+    position:absolute;width:40px;height:40px;border-radius:50%;
+    background:rgba(240,192,64,.3);pointer-events:none;
+    transform:translate(-50%,-50%) scale(0);
+    z-index:49;
+  }
+  .click-ripple.pop{animation:ripple .5s ease-out forwards;}
+  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:1;}100%{transform:translate(-50%,-50%) scale(3);opacity:0;}}
+
+  /* highlight box */
+  .highlight{
+    position:absolute;border:2px solid var(--gold);border-radius:8px;
+    box-shadow:0 0 20px rgba(240,192,64,.3);
+    pointer-events:none;z-index:48;
+    opacity:0;transition:opacity .4s;
+  }
+  .highlight.show{opacity:1;}
+
+  /* ═══════════════════════════════════════════
+     CHAPTER SIDEBAR
+  ═══════════════════════════════════════════ */
+  #chapters{
+    position:absolute;right:0;top:0;bottom:0;width:56px;
+    background:rgba(10,10,15,.9);
+    border-left:1px solid rgba(255,255,255,.06);
+    display:flex;flex-direction:column;align-items:center;
+    padding:20px 0;gap:6px;z-index:60;overflow:hidden;
+  }
+  .ch-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.2);cursor:pointer;
+    transition:all .25s;flex-shrink:0;
+  }
+  .ch-dot.done{background:rgba(240,192,64,.5);}
+  .ch-dot.active{background:var(--gold);transform:scale(1.8);box-shadow:0 0 8px rgba(240,192,64,.6);}
+  #ch-label{
+    position:absolute;right:64px;
+    font-size:11px;color:var(--gold);
+    background:rgba(10,10,15,.95);border:1px solid rgba(240,192,64,.25);
+    border-radius:6px;padding:4px 10px;
+    white-space:nowrap;pointer-events:none;
+    opacity:0;transition:opacity .2s;
+  }
+
+  /* ═══════════════════════════════════════════
+     BOTTOM CONTROLS (VIDEO PLAYER STYLE)
+  ═══════════════════════════════════════════ */
+  #controls{
+    flex-shrink:0;
+    background:rgba(5,5,8,.98);
+    border-top:1px solid rgba(255,255,255,.07);
+    padding:0 28px 12px;
+  }
+
+  /* timeline scrubber */
+  #timeline-wrap{padding:10px 0 4px;position:relative;}
+  #timeline-bg{
+    height:4px;background:rgba(255,255,255,.1);border-radius:2px;
+    cursor:pointer;position:relative;
+  }
+  #timeline-fill{
+    height:100%;background:linear-gradient(90deg,var(--gold),var(--purple),var(--cyan));
+    border-radius:2px;width:0%;transition:width .3s linear;
+  }
+  #timeline-thumb{
+    width:14px;height:14px;border-radius:50%;background:var(--gold);
+    position:absolute;top:50%;transform:translate(-50%,-50%);
+    transition:left .3s linear;cursor:pointer;
+    box-shadow:0 0 8px rgba(240,192,64,.6);
+  }
+  /* chapter ticks */
+  .tick{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:2px;height:10px;background:rgba(255,255,255,.2);
+    border-radius:1px;
+  }
+
+  #controls-row{
+    display:flex;align-items:center;gap:16px;
+  }
+  .ctrl-btn{
+    background:none;border:none;color:var(--muted);
+    font-size:18px;cursor:pointer;padding:4px 8px;
+    transition:color .2s;
+  }
+  .ctrl-btn:hover{color:var(--gold);}
+  #play-btn{
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:#050508;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;border:none;
+    box-shadow:0 0 16px rgba(240,192,64,.4);
+    flex-shrink:0;transition:transform .15s;
+  }
+  #play-btn:hover{transform:scale(1.08);}
+  #time-display{
+    font-family:'Orbitron',monospace;font-size:12px;
+    color:var(--muted);min-width:80px;
+  }
+  #scene-title{
+    flex:1;font-size:13px;color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ctrl-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  #speed-btn{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    color:var(--muted);padding:4px 12px;border-radius:6px;
+    font-size:12px;cursor:pointer;font-family:'Orbitron',monospace;
+  }
+  #speed-btn:hover{color:var(--gold);border-color:rgba(240,192,64,.3);}
+  #fullscreen-btn{
+    background:none;border:none;color:var(--muted);
+    font-size:16px;cursor:pointer;padding:4px 8px;
+  }
+  #fullscreen-btn:hover{color:var(--gold);}
+
+  /* ═══════════════════════════════════════════
+     INTRO OVERLAY
+  ═══════════════════════════════════════════ */
+  #intro{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(139,92,246,.15) 0%,transparent 70%),var(--bg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;z-index:100;
+    transition:opacity .8s ease;
+  }
+  #intro.hidden{opacity:0;pointer-events:none;}
+  #intro h1{font-family:'Playfair Display',serif;font-size:56px;margin-bottom:12px;}
+  #intro h1 span{color:var(--gold);}
+  #intro p{font-size:16px;color:var(--muted);margin-bottom:40px;max-width:500px;line-height:1.7;}
+  #intro .flow{display:flex;align-items:center;gap:12px;margin-bottom:40px;flex-wrap:wrap;justify-content:center;}
+  #intro .flow-step{background:var(--surface);border:1px solid rgba(240,192,64,.2);border-radius:20px;padding:9px 20px;font-size:14px;}
+  #intro .flow-arrow{color:var(--gold);font-size:18px;}
+  #start-btn{
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:#050508;padding:14px 44px;border-radius:28px;
+    font-weight:700;font-size:16px;border:none;cursor:pointer;
+    font-family:'Inter',sans-serif;
+    box-shadow:0 8px 32px rgba(240,192,64,.3);
+    transition:transform .15s,box-shadow .15s;
+  }
+  #start-btn:hover{transform:scale(1.05);box-shadow:0 12px 40px rgba(240,192,64,.45);}
+  #scene-count-badge{
+    margin-top:16px;font-size:12px;color:var(--muted);
+    font-family:'Orbitron',monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ───────────────────────────────────── -->
+<div id="header">
+  <div class="brand">♪ Musical <span>Vibe</span></div>
+  <div class="chapter-title" id="chapter-title">Workflow Demo</div>
+  <div class="scene-badge" id="scene-badge">SCENE 0 / 11</div>
+</div>
+
+<!-- ─── MAIN VIEWPORT ────────────────────────────── -->
+<div id="viewport">
+
+  <!-- Animated cursor -->
+  <div class="cursor" id="cursor" style="left:50%;top:50%;opacity:0;"></div>
+  <div class="click-ripple" id="ripple"></div>
+  <div class="highlight" id="highlight"></div>
+
+  <!-- ── SCENE 0 ─ Landing Page ───────────────── -->
+  <div class="scene active" id="sc0">
+    <img class="scene-img" src="../Screenshot/01-landing-page.svg" alt="Landing Page"/>
+    <div class="narration">
+      <div class="step-label">Scene 1 · Landing Page</div>
+      <div class="step-text">A new user discovers <strong>Musical Vibe</strong> — a luxury AI music generation platform with animated waveforms, a genre showcase, and a 3-step value proposition.</div>
+      <div class="step-sub">Public marketing page · Scroll-triggered animations · Stats counter · Pricing preview</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 1 ─ Authentication ─────────────── -->
+  <div class="scene" id="sc1">
+    <img class="scene-img" src="../Screenshot/02-authentication.svg" alt="Authentication"/>
+    <div class="narration">
+      <div class="step-label">Scene 2 · Sign Up</div>
+      <div class="step-text">The user clicks <strong>"Get Started"</strong> and is taken to registration. They fill in a display name, email, and password — the backend bcrypt-hashes the password and returns a <code>JWT</code> access token.</div>
+      <div class="step-sub">POST /api/v1/auth/register → bcrypt (12 rounds) → JWT 24h → localStorage</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 2 ─ Dashboard ──────────────────── -->
+  <div class="scene" id="sc2">
+    <img class="scene-img" src="../Screenshot/03-dashboard.svg" alt="Dashboard"/>
+    <div class="narration">
+      <div class="step-label">Scene 3 · Dashboard</div>
+      <div class="step-text">After login, the user lands on their <strong>personal dashboard</strong> — animated stat cards show tracks generated, total streams, revenue earned, and active distributions. Recent tracks and quick-action shortcuts are also visible.</div>
+      <div class="step-sub">Pinia auth.store · track.store · Real-time stat cards · Collapsible sidebar</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 3 ─ Studio Record ──────────────── -->
+  <div class="scene" id="sc3">
+    <img class="scene-img" src="../Screenshot/04-studio-record.svg" alt="Studio Record"/>
+    <div class="narration">
+      <div class="step-label">Scene 4 · Studio — Record Audio</div>
+      <div class="step-text">The user clicks <strong>"New Track"</strong> and enters the Studio. They tap the microphone button — red pulse rings animate outward and a <strong>live waveform canvas</strong> visualizes their audio input in real time via the Web Audio API.</div>
+      <div class="step-sub">navigator.mediaDevices.getUserMedia() → AnalyserNode FFT → Canvas waveform · MM:SS timer</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 4 ─ Studio Style ───────────────── -->
+  <div class="scene" id="sc4">
+    <img class="scene-img" src="../Screenshot/05-studio-style.svg" alt="Studio Style"/>
+    <div class="narration">
+      <div class="step-label">Scene 5 · Studio — Choose Style</div>
+      <div class="step-text">After stopping the recording, the user selects <strong>Pop</strong> as the genre, picks <strong>Happy + Energetic</strong> moods, sets tempo to <strong>Medium</strong>, style to <strong>Electronic</strong>, and sets energy to <strong>72%</strong>. This builds the <code>GenerationParams</code> object.</div>
+      <div class="step-sub">Genre (8) · Mood multi-select (up to 3) · Tempo · Production Style · Energy slider 0–100%</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 5 ─ AI Generation ──────────────── -->
+  <div class="scene" id="sc5">
+    <img class="scene-img" src="../Screenshot/06-studio-generating.svg" alt="AI Generating"/>
+    <div class="narration">
+      <div class="step-label">Scene 6 · AI Generation</div>
+      <div class="step-text">The user hits <strong>"Generate Music"</strong>. The backend creates a <code>GenerationJob</code> and the client begins polling every 2 seconds. An orbiting music-notes animation and animated EQ bars play while the AI works through 6 production stages.</div>
+      <div class="step-sub">POST /generate → GenerationJob in MongoDB → 2s polling loop → 6 stages: Analyze → Compose → Arrange → Mix → Effects → Finalize</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 6 ─ Preview ────────────────────── -->
+  <div class="scene" id="sc6">
+    <img class="scene-img" src="../Screenshot/07-studio-preview.svg" alt="Studio Preview"/>
+    <div class="narration">
+      <div class="step-label">Scene 7 · Track Preview</div>
+      <div class="step-text">Generation completes 🎉 — the user sees their finished track with a <strong>waveform scrubber player</strong>, BPM and key metadata, and three action buttons: Record Again, Download MP3, or Distribute Now.</div>
+      <div class="step-sub">Howler.js playback · Pre-computed waveformData[] · 128 BPM · C Major · 3:42 · Signed S3 URL</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 7 ─ Library ────────────────────── -->
+  <div class="scene" id="sc7">
+    <img class="scene-img" src="../Screenshot/08-library.svg" alt="Library"/>
+    <div class="narration">
+      <div class="step-label">Scene 8 · Library</div>
+      <div class="step-text">The new track appears in the <strong>Library</strong> with a play button, mini waveform, stream count, and action menu. The persistent <strong>global audio player</strong> at the bottom lets the user listen while browsing. Search and status filters help manage a growing collection.</div>
+      <div class="step-sub">GET /tracks (paginated) · Howler.js global player · Debounced search · Status filter · Delete cleans S3</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 8 ─ Distribution ───────────────── -->
+  <div class="scene" id="sc8">
+    <img class="scene-img" src="../Screenshot/09-distribution.svg" alt="Distribution"/>
+    <div class="narration">
+      <div class="step-label">Scene 9 · Distribute to Platforms</div>
+      <div class="step-text">The user selects <strong>Spotify, Apple Music, YouTube Music, and Amazon Music</strong> (4 × $1.99 = <strong>$7.96 total</strong>). Clicking "Pay &amp; Distribute" creates a Stripe <code>PaymentIntent</code>. After payment, the track goes live on all 4 platforms within 24–48 hours.</div>
+      <div class="step-sub">8 DSPs available · $1.99/platform · Stripe PaymentIntent → webhook → Distribution record · 100% royalties kept</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 9 ─ Plans ──────────────────────── -->
+  <div class="scene" id="sc9">
+    <img class="scene-img" src="../Screenshot/10-plans-pricing.svg" alt="Plans"/>
+    <div class="narration">
+      <div class="step-label">Scene 10 · Upgrade Plan</div>
+      <div class="step-text">The user considers upgrading to <strong>Pro ($29.99/mo)</strong> — the most popular plan — to unlock 60 tracks/month, FLAC downloads, priority AI generation, and 10 distribution slots. Annual billing saves 20%.</div>
+      <div class="step-sub">4 tiers: Free · Creator $9.99 · Pro $29.99 · Label $99.99 · Annual saves 20% · Stripe Subscriptions</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 10 ─ Mobile ────────────────────── -->
+  <div class="scene" id="sc10">
+    <img class="scene-img" src="../Screenshot/11-mobile-app.svg" alt="Mobile App"/>
+    <div class="narration">
+      <div class="step-label">Scene 11 · Mobile App</div>
+      <div class="step-text">The same complete experience is available on <strong>iOS &amp; Android</strong> — the React Native app mirrors every web feature with a mobile-optimized layout, bottom tab navigation with a prominent center Studio button, and native audio recording via Expo AV.</div>
+      <div class="step-sub">React Native 0.74 · Expo 51 · Zustand · expo-av · Bottom tabs · EAS cloud builds</div>
+    </div>
+  </div>
+
+  <!-- ─── Chapter dots sidebar ─── -->
+  <div id="chapters" id="chapters">
+    <!-- Populated by JS -->
+  </div>
+  <div id="ch-label"></div>
+
+  <!-- ─── Intro overlay ─── -->
+  <div id="intro">
+    <h1>♪ Musical <span>Vibe</span></h1>
+    <p>Watch the complete user journey — from landing page to earning royalties on Spotify, Apple Music, and 150+ platforms.</p>
+    <div class="flow">
+      <div class="flow-step">🎙 Record</div><span class="flow-arrow">→</span>
+      <div class="flow-step">🤖 Generate</div><span class="flow-arrow">→</span>
+      <div class="flow-step">🌍 Distribute</div><span class="flow-arrow">→</span>
+      <div class="flow-step">💰 Earn</div>
+    </div>
+    <button id="start-btn" onclick="startDemo()">▶ Play Full Workflow Demo</button>
+    <div class="scene-count-badge">11 SCENES · FULL USER JOURNEY</div>
+  </div>
+
+</div><!-- /viewport -->
+
+<!-- ─── BOTTOM VIDEO CONTROLS ─────────────────────── -->
+<div id="controls">
+  <div id="timeline-wrap">
+    <div id="timeline-bg" onclick="scrub(event)">
+      <div id="timeline-fill"></div>
+      <div id="timeline-thumb" style="left:0%;"></div>
+    </div>
+  </div>
+  <div id="controls-row">
+    <button class="ctrl-btn" onclick="prevScene()" title="Previous">⏮</button>
+    <button id="play-btn" onclick="togglePlay()">▶</button>
+    <button class="ctrl-btn" onclick="nextScene()" title="Next">⏭</button>
+    <span id="time-display">0:00 / 0:33</span>
+    <span id="scene-title">Landing Page</span>
+    <div class="ctrl-right">
+      <button id="speed-btn" onclick="cycleSpeed()">1×</button>
+      <button id="fullscreen-btn" onclick="toggleFS()" title="Fullscreen">⛶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   DATA
+══════════════════════════════════════════════════════ */
+const SCENES = [
+  { id:'sc0',  title:'Landing Page',            duration:7  },
+  { id:'sc1',  title:'Sign Up / Login',          duration:6  },
+  { id:'sc2',  title:'Dashboard',               duration:6  },
+  { id:'sc3',  title:'Studio — Record Audio',   duration:7  },
+  { id:'sc4',  title:'Studio — Choose Style',   duration:6  },
+  { id:'sc5',  title:'AI Generation',           duration:8  },
+  { id:'sc6',  title:'Track Preview',           duration:6  },
+  { id:'sc7',  title:'Library Management',      duration:6  },
+  { id:'sc8',  title:'Distribution',            duration:7  },
+  { id:'sc9',  title:'Plans & Pricing',         duration:6  },
+  { id:'sc10', title:'Mobile App',              duration:6  },
+];
+
+const TOTAL_DURATION = SCENES.reduce((a,s)=>a+s.duration,0); // seconds
+let curScene   = 0;
+let elapsed    = 0;
+let playing    = false;
+let speed      = 1;
+let raf        = null;
+let lastTs     = null;
+
+/* ══════════════════════════════════════════════════════
+   CURSOR ANIMATIONS (per-scene highlights)
+══════════════════════════════════════════════════════ */
+const CURSOR_PATHS = {
+  sc0:  [{x:'68%',y:'55%',delay:1200},{x:'53%',y:'78%',delay:2800},{x:'75%',y:'78%',delay:4400}],
+  sc1:  [{x:'33%',y:'54%',delay:800},{x:'33%',y:'62%',delay:2000},{x:'33%',y:'72%',delay:3400,click:true}],
+  sc2:  [{x:'50%',y:'38%',delay:600},{x:'62%',y:'38%',delay:1800},{x:'74%',y:'38%',delay:3000},{x:'87%',y:'38%',delay:4200}],
+  sc3:  [{x:'59%',y:'44%',delay:1000,click:true},{x:'59%',y:'44%',delay:3500},{x:'59%',y:'60%',delay:5000}],
+  sc4:  [{x:'32%',y:'32%',delay:600,click:true},{x:'43%',y:'47%',delay:1800,click:true},{x:'57%',y:'47%',delay:2800,click:true},{x:'66%',y:'64%',delay:4000}],
+  sc5:  [{x:'59%',y:'44%',delay:800,click:true},{x:'59%',y:'55%',delay:3000},{x:'59%',y:'70%',delay:5500}],
+  sc6:  [{x:'59%',y:'56%',delay:800},{x:'45%',y:'77%',delay:2400,click:true},{x:'64%',y:'77%',delay:4200,click:true}],
+  sc7:  [{x:'32%',y:'28%',delay:600,click:true},{x:'45%',y:'28%',delay:1800},{x:'67%',y:'28%',delay:3000},{x:'86%',y:'28%',delay:4400,click:true}],
+  sc8:  [{x:'33%',y:'48%',delay:800,click:true},{x:'49%',y:'48%',delay:1800,click:true},{x:'65%',y:'48%',delay:2800,click:true},{x:'81%',y:'48%',delay:3800,click:true},{x:'83%',y:'82%',delay:5200,click:true}],
+  sc9:  [{x:'59%',y:'30%',delay:600},{x:'76%',y:'55%',delay:2000,click:true},{x:'76%',y:'88%',delay:4000,click:true}],
+  sc10: [{x:'33%',y:'50%',delay:600},{x:'59%',y:'50%',delay:2400},{x:'86%',y:'50%',delay:4000}],
+};
+
+let cursorTimers = [];
+
+function animateCursor(sceneId){
+  const cursor = document.getElementById('cursor');
+  const ripple = document.getElementById('ripple');
+  cursorTimers.forEach(clearTimeout);
+  cursorTimers = [];
+  cursor.style.opacity = '0';
+
+  const path = CURSOR_PATHS[sceneId] || [];
+  if(!path.length) return;
+
+  cursor.style.opacity = '1';
+  path.forEach((pt,i) => {
+    const t = cursorTimers[cursorTimers.push(
+      setTimeout(() => {
+        cursor.style.left = pt.x;
+        cursor.style.top  = pt.y;
+        if(pt.click){
+          const ct2 = setTimeout(()=>{
+            ripple.style.left = pt.x;
+            ripple.style.top  = pt.y;
+            ripple.classList.remove('pop');
+            void ripple.offsetWidth;
+            ripple.classList.add('pop');
+          }, 400);
+          cursorTimers.push(ct2);
+        }
+      }, pt.delay / speed)
+    )-1];
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   CHAPTER DOTS
+══════════════════════════════════════════════════════ */
+const chapContainer = document.getElementById('chapters');
+const chLabel       = document.getElementById('ch-label');
+
+SCENES.forEach((sc,i) => {
+  const d = document.createElement('div');
+  d.className = 'ch-dot' + (i===0?' active':'');
+  d.title = sc.title;
+  d.onclick = () => goToScene(i);
+  d.onmouseenter = () => { chLabel.textContent = sc.title; chLabel.style.opacity='1'; chLabel.style.top=(28+i*14)+'px'; };
+  d.onmouseleave = () => { chLabel.style.opacity='0'; };
+  chapContainer.appendChild(d);
+});
+
+/* ══════════════════════════════════════════════════════
+   SCENE NAVIGATION
+══════════════════════════════════════════════════════ */
+function goToScene(n){
+  n = Math.max(0, Math.min(n, SCENES.length-1));
+
+  // deactivate old
+  document.getElementById(SCENES[curScene].id).classList.remove('active');
+  chapContainer.children[curScene].classList.remove('active');
+
+  // mark old as done
+  for(let i=0;i<n;i++) chapContainer.children[i].classList.add('done');
+  for(let i=n;i<SCENES.length;i++) chapContainer.children[i].classList.remove('done');
+
+  curScene = n;
+  document.getElementById(SCENES[curScene].id).classList.add('active');
+  chapContainer.children[curScene].classList.add('active');
+
+  // update elapsed to start of this scene
+  elapsed = SCENES.slice(0,n).reduce((a,s)=>a+s.duration,0);
+  updateUI();
+  animateCursor(SCENES[curScene].id);
+}
+
+function nextScene(){ if(curScene < SCENES.length-1) goToScene(curScene+1); else pause(); }
+function prevScene(){ goToScene(Math.max(0, curScene-1)); }
+
+/* ══════════════════════════════════════════════════════
+   PLAYBACK ENGINE
+══════════════════════════════════════════════════════ */
+function play(){
+  playing = true;
+  lastTs = performance.now();
+  document.getElementById('play-btn').textContent = '⏸';
+  raf = requestAnimationFrame(tick);
+}
+
+function pause(){
+  playing = false;
+  document.getElementById('play-btn').textContent = '▶';
+  if(raf){ cancelAnimationFrame(raf); raf=null; }
+}
+
+function togglePlay(){
+  if(playing) pause(); else {
+    if(elapsed >= TOTAL_DURATION){ elapsed=0; goToScene(0); }
+    play();
+  }
+}
+
+function tick(ts){
+  const dt = (ts - lastTs) / 1000 * speed;
+  lastTs = ts;
+  elapsed = Math.min(elapsed + dt, TOTAL_DURATION);
+
+  // which scene should be active?
+  let acc=0, targetScene=0;
+  for(let i=0;i<SCENES.length;i++){
+    if(elapsed < acc + SCENES[i].duration){ targetScene=i; break; }
+    acc += SCENES[i].duration;
+    targetScene = i;
+  }
+  if(targetScene !== curScene) goToScene(targetScene);
+
+  updateUI();
+
+  if(elapsed >= TOTAL_DURATION){ pause(); return; }
+  raf = requestAnimationFrame(tick);
+}
+
+function updateUI(){
+  const pct = TOTAL_DURATION > 0 ? (elapsed/TOTAL_DURATION*100) : 0;
+  document.getElementById('timeline-fill').style.width = pct+'%';
+  document.getElementById('timeline-thumb').style.left = pct+'%';
+  document.getElementById('time-display').textContent = fmtTime(elapsed)+' / '+fmtTime(TOTAL_DURATION);
+  document.getElementById('scene-title').textContent   = SCENES[curScene].title;
+  document.getElementById('chapter-title').textContent = SCENES[curScene].title;
+  document.getElementById('scene-badge').textContent   = 'SCENE '+(curScene+1)+' / '+SCENES.length;
+}
+
+function fmtTime(s){
+  const m=Math.floor(s/60); const sec=Math.floor(s%60);
+  return m+':'+(sec<10?'0':'')+sec;
+}
+
+function scrub(e){
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct  = (e.clientX - rect.left) / rect.width;
+  elapsed    = pct * TOTAL_DURATION;
+  let acc=0, targetScene=0;
+  for(let i=0;i<SCENES.length;i++){
+    if(elapsed < acc+SCENES[i].duration){ targetScene=i; break; }
+    acc += SCENES[i].duration;
+    targetScene=i;
+  }
+  goToScene(targetScene);
+  updateUI();
+}
+
+/* chapter tick marks on timeline */
+(function addTicks(){
+  const bg = document.getElementById('timeline-bg');
+  let acc=0;
+  SCENES.slice(0,-1).forEach(sc=>{
+    acc += sc.duration;
+    const tick = document.createElement('div');
+    tick.className = 'tick';
+    tick.style.left = (acc/TOTAL_DURATION*100)+'%';
+    bg.appendChild(tick);
+  });
+})();
+
+/* ══════════════════════════════════════════════════════
+   SPEED
+══════════════════════════════════════════════════════ */
+const SPEEDS = [0.5,1,1.5,2];
+let speedIdx = 1;
+function cycleSpeed(){
+  speedIdx = (speedIdx+1) % SPEEDS.length;
+  speed    = SPEEDS[speedIdx];
+  document.getElementById('speed-btn').textContent = speed+'×';
+}
+
+/* ══════════════════════════════════════════════════════
+   FULLSCREEN
+══════════════════════════════════════════════════════ */
+function toggleFS(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+}
+
+/* ══════════════════════════════════════════════════════
+   START DEMO
+══════════════════════════════════════════════════════ */
+function startDemo(){
+  document.getElementById('intro').classList.add('hidden');
+  setTimeout(() => {
+    document.getElementById('intro').style.display='none';
+    play();
+  }, 800);
+}
+
+/* keyboard */
+document.addEventListener('keydown', e => {
+  if(e.key===' '){ e.preventDefault(); togglePlay(); }
+  if(e.key==='ArrowRight') nextScene();
+  if(e.key==='ArrowLeft')  prevScene();
+  if(e.key==='f') toggleFS();
+});
+
+/* init UI */
+updateUI();
+animateCursor(SCENES[0].id);
+</script>
+</body>
+</html>

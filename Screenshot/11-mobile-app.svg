@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050508"/>
+      <stop offset="100%" style="stop-color:#0A0A14"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="cover1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6"/>
+      <stop offset="100%" style="stop-color:#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="cover2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="micbtn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#EF4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Title -->
+  <text x="640" y="46" font-family="Georgia,serif" font-size="24" fill="white" text-anchor="middle" font-weight="bold">📱 Musical Vibe <tspan fill="#F0C040">Mobile App</tspan></text>
+  <text x="640" y="70" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">React Native + Expo · iOS &amp; Android</text>
+
+  <!-- Phone 1: Home Screen -->
+  <rect x="60" y="86" width="360" height="600" rx="40" fill="#0A0A0F" stroke="#F0C040" stroke-width="2" stroke-opacity="0.5"/>
+  <rect x="70" y="96" width="340" height="580" rx="32" fill="#050508"/>
+  <!-- Status bar -->
+  <rect x="70" y="96" width="340" height="24" rx="0" fill="#0A0A0F"/>
+  <text x="240" y="113" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8" text-anchor="middle">9:41 AM</text>
+  <!-- Home content -->
+  <text x="240" y="158" font-family="Georgia,serif" font-size="16" fill="white" text-anchor="middle" font-weight="bold">♪ MusicalVibe</text>
+  <text x="240" y="192" font-family="Georgia,serif" font-size="18" fill="white" text-anchor="middle" font-weight="bold">Turn Your Voice</text>
+  <text x="240" y="214" font-family="Georgia,serif" font-size="18" fill="#F0C040" text-anchor="middle" font-weight="bold">Into Music</text>
+  <rect x="170" y="224" width="140" height="34" rx="17" fill="url(#gold)"/>
+  <text x="240" y="246" font-family="Arial,sans-serif" font-size="13" fill="#050508" text-anchor="middle" font-weight="bold">🎙 Start Now</text>
+  <!-- Stats row -->
+  <rect x="90" y="274" width="300" height="60" rx="10" fill="#12121A"/>
+  <text x="150" y="296" font-family="Arial,sans-serif" font-size="11" fill="#F0C040" text-anchor="middle" font-weight="bold">2M+</text>
+  <text x="150" y="312" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Tracks</text>
+  <text x="240" y="296" font-family="Arial,sans-serif" font-size="11" fill="#8B5CF6" text-anchor="middle" font-weight="bold">500K</text>
+  <text x="240" y="312" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Creators</text>
+  <text x="330" y="296" font-family="Arial,sans-serif" font-size="11" fill="#22D3EE" text-anchor="middle" font-weight="bold">150+</text>
+  <text x="330" y="312" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Platforms</text>
+  <!-- Genre chips -->
+  <text x="110" y="360" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">Popular Genres</text>
+  <rect x="90" y="368" width="82" height="30" rx="15" fill="#12121A" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="131" y="387" font-family="Arial,sans-serif" font-size="11" fill="#8B5CF6" text-anchor="middle">🎵 Pop</text>
+  <rect x="182" y="368" width="82" height="30" rx="15" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="223" y="387" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8" text-anchor="middle">🎸 Rock</text>
+  <rect x="274" y="368" width="82" height="30" rx="15" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="315" y="387" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8" text-anchor="middle">⚡ EDM</text>
+  <rect x="90" y="408" width="82" height="30" rx="15" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="131" y="427" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8" text-anchor="middle">🎷 Jazz</text>
+  <rect x="182" y="408" width="82" height="30" rx="15" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="223" y="427" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8" text-anchor="middle">🎻 Classical</text>
+  <rect x="274" y="408" width="82" height="30" rx="15" fill="#12121A" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="315" y="427" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8" text-anchor="middle">🌙 Lo-Fi</text>
+  <!-- How it works -->
+  <text x="110" y="468" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">How It Works</text>
+  <rect x="90" y="476" width="86" height="76" rx="10" fill="#12121A" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="133" y="514" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">🎙</text>
+  <text x="133" y="534" font-family="Arial,sans-serif" font-size="9" fill="#F4F4F8" text-anchor="middle">Record</text>
+  <text x="133" y="546" font-family="Arial,sans-serif" font-size="8" fill="#A0A0B8" text-anchor="middle">Your audio</text>
+  <rect x="187" y="476" width="86" height="76" rx="10" fill="#12121A" stroke="#8B5CF6" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="230" y="514" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">🤖</text>
+  <text x="230" y="534" font-family="Arial,sans-serif" font-size="9" fill="#F4F4F8" text-anchor="middle">Generate</text>
+  <text x="230" y="546" font-family="Arial,sans-serif" font-size="8" fill="#A0A0B8" text-anchor="middle">AI creates</text>
+  <rect x="284" y="476" width="86" height="76" rx="10" fill="#12121A" stroke="#22D3EE" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="327" y="514" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">🌍</text>
+  <text x="327" y="534" font-family="Arial,sans-serif" font-size="9" fill="#F4F4F8" text-anchor="middle">Distribute</text>
+  <text x="327" y="546" font-family="Arial,sans-serif" font-size="8" fill="#A0A0B8" text-anchor="middle">150+ platforms</text>
+  <!-- Bottom Tab Bar -->
+  <rect x="70" y="618" width="340" height="58" rx="0" fill="#0D0D18" stroke="#1A1A26" stroke-width="1"/>
+  <text x="115" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">🏠</text>
+  <text x="115" y="666" font-family="Arial,sans-serif" font-size="9" fill="#F0C040" text-anchor="middle">Home</text>
+  <text x="178" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">🎙</text>
+  <text x="178" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Studio</text>
+  <!-- Center studio button -->
+  <circle cx="240" cy="614" r="28" fill="url(#micbtn)" stroke="#050508" stroke-width="3"/>
+  <text x="240" y="620" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">🎙</text>
+  <text x="302" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">📚</text>
+  <text x="302" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Library</text>
+  <text x="365" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">👤</text>
+  <text x="365" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Profile</text>
+  <text x="240" y="694" font-family="Arial,sans-serif" font-size="12" fill="#F0C040" text-anchor="middle">Home Screen</text>
+
+  <!-- Phone 2: Studio Screen -->
+  <rect x="460" y="86" width="360" height="600" rx="40" fill="#0A0A0F" stroke="#8B5CF6" stroke-width="2" stroke-opacity="0.5"/>
+  <rect x="470" y="96" width="340" height="580" rx="32" fill="#050508"/>
+  <rect x="470" y="96" width="340" height="24" rx="0" fill="#0A0A0F"/>
+  <text x="640" y="113" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8" text-anchor="middle">9:41 AM</text>
+  <text x="640" y="152" font-family="Arial,sans-serif" font-size="16" fill="white" text-anchor="middle" font-weight="bold">🎙 Studio</text>
+  <!-- Step dots -->
+  <circle cx="600" cy="172" r="8" fill="#F0C040"/>
+  <text x="600" y="177" font-family="Arial,sans-serif" font-size="9" fill="#050508" text-anchor="middle">1</text>
+  <circle cx="622" cy="172" r="8" fill="#1A1A26" stroke="#3A3A5A" stroke-width="1"/>
+  <text x="622" y="177" font-family="Arial,sans-serif" font-size="9" fill="#3A3A5A" text-anchor="middle">2</text>
+  <circle cx="644" cy="172" r="8" fill="#1A1A26" stroke="#3A3A5A" stroke-width="1"/>
+  <text x="644" y="177" font-family="Arial,sans-serif" font-size="9" fill="#3A3A5A" text-anchor="middle">3</text>
+  <circle cx="666" cy="172" r="8" fill="#1A1A26" stroke="#3A3A5A" stroke-width="1"/>
+  <text x="666" y="177" font-family="Arial,sans-serif" font-size="9" fill="#3A3A5A" text-anchor="middle">4</text>
+  <text x="640" y="208" font-family="Arial,sans-serif" font-size="14" fill="white" text-anchor="middle" font-weight="bold">Record Your Audio</text>
+  <!-- Pulse rings -->
+  <circle cx="640" cy="330" r="100" fill="none" stroke="#EF4444" stroke-width="1" stroke-opacity="0.15"/>
+  <circle cx="640" cy="330" r="80" fill="none" stroke="#EF4444" stroke-width="1.5" stroke-opacity="0.25"/>
+  <circle cx="640" cy="330" r="60" fill="none" stroke="#EF4444" stroke-width="2" stroke-opacity="0.4"/>
+  <!-- Mic button -->
+  <circle cx="640" cy="330" r="48" fill="#EF4444"/>
+  <rect x="628" y="306" width="24" height="32" rx="12" fill="white"/>
+  <path d="M622 336 Q622 354 640 354 Q658 354 658 336" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="640" y1="354" x2="640" y2="362" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="630" y1="362" x2="650" y2="362" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Timer -->
+  <text x="640" y="410" font-family="Courier New,monospace" font-size="30" fill="#EF4444" text-anchor="middle" font-weight="bold">00:17</text>
+  <text x="640" y="432" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8" text-anchor="middle">Tap to stop recording</text>
+  <!-- Mini waveform -->
+  <g transform="translate(500,450)">
+    <rect x="0" y="15" width="5" height="20" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="9" y="8" width="5" height="34" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="18" y="2" width="5" height="46" rx="2" fill="#F0C040" opacity="0.8"/>
+    <rect x="27" y="10" width="5" height="30" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="36" y="0" width="5" height="50" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="45" y="12" width="5" height="26" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="54" y="5" width="5" height="40" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="63" y="0" width="5" height="50" rx="2" fill="#F0C040" opacity="0.8"/>
+    <rect x="72" y="15" width="5" height="20" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="81" y="7" width="5" height="36" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="90" y="1" width="5" height="48" rx="2" fill="#F0C040" opacity="0.8"/>
+    <rect x="99" y="12" width="5" height="26" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="108" y="0" width="5" height="50" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="117" y="8" width="5" height="34" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="126" y="3" width="5" height="44" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="135" y="14" width="5" height="22" rx="2" fill="#F0C040" opacity="0.8"/>
+    <rect x="144" y="0" width="5" height="50" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="153" y="9" width="5" height="32" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="162" y="4" width="5" height="42" rx="2" fill="#F0C040" opacity="0.8"/>
+    <rect x="171" y="11" width="5" height="28" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="180" y="0" width="5" height="50" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="189" y="6" width="5" height="38" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="198" y="13" width="5" height="24" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="207" y="2" width="5" height="46" rx="2" fill="#F0C040" opacity="0.8"/>
+    <rect x="216" y="0" width="5" height="50" rx="2" fill="#8B5CF6" opacity="0.8"/>
+    <rect x="225" y="10" width="5" height="30" rx="2" fill="#22D3EE" opacity="0.8"/>
+    <rect x="234" y="5" width="5" height="40" rx="2" fill="#F0C040" opacity="0.8"/>
+  </g>
+  <!-- Bottom Tab -->
+  <rect x="470" y="618" width="340" height="58" rx="0" fill="#0D0D18" stroke="#1A1A26" stroke-width="1"/>
+  <text x="515" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">🏠</text>
+  <text x="515" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Home</text>
+  <text x="578" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">🎙</text>
+  <text x="578" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Studio</text>
+  <circle cx="640" cy="614" r="28" fill="url(#micbtn)" stroke="#050508" stroke-width="3"/>
+  <text x="640" y="620" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">🎙</text>
+  <text x="702" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">📚</text>
+  <text x="702" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Library</text>
+  <text x="765" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">👤</text>
+  <text x="765" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Profile</text>
+  <text x="640" y="694" font-family="Arial,sans-serif" font-size="12" fill="#8B5CF6" text-anchor="middle">Studio Screen</text>
+
+  <!-- Phone 3: Library Screen -->
+  <rect x="860" y="86" width="360" height="600" rx="40" fill="#0A0A0F" stroke="#22D3EE" stroke-width="2" stroke-opacity="0.5"/>
+  <rect x="870" y="96" width="340" height="580" rx="32" fill="#050508"/>
+  <rect x="870" y="96" width="340" height="24" rx="0" fill="#0A0A0F"/>
+  <text x="1040" y="113" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8" text-anchor="middle">9:41 AM</text>
+  <text x="1040" y="152" font-family="Arial,sans-serif" font-size="16" fill="white" text-anchor="middle" font-weight="bold">📚 Library  <tspan fill="#A0A0B8" font-size="12">4 tracks</tspan></text>
+  <!-- Stats -->
+  <rect x="888" y="166" width="304" height="56" rx="10" fill="#12121A"/>
+  <text x="960" y="188" font-family="Arial,sans-serif" font-size="16" fill="#22D3EE" text-anchor="middle" font-weight="bold">2.6K</text>
+  <text x="960" y="204" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Streams</text>
+  <text x="1040" y="188" font-family="Arial,sans-serif" font-size="16" fill="#F0C040" text-anchor="middle" font-weight="bold">124</text>
+  <text x="1040" y="204" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Downloads</text>
+  <text x="1120" y="188" font-family="Arial,sans-serif" font-size="16" fill="#8B5CF6" text-anchor="middle" font-weight="bold">$14</text>
+  <text x="1120" y="204" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Earned</text>
+  <!-- Track items -->
+  <rect x="888" y="234" width="304" height="80" rx="10" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <rect x="902" y="248" width="52" height="52" rx="8" fill="url(#cover1)"/>
+  <text x="928" y="280" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">♫</text>
+  <text x="970" y="262" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8" font-weight="bold">Midnight Groove</text>
+  <text x="970" y="280" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">Electronic · 128 BPM</text>
+  <text x="970" y="298" font-family="Arial,sans-serif" font-size="11" fill="#22D3EE">▶ 4,820 streams</text>
+  <rect x="1145" y="254" width="38" height="20" rx="10" fill="#22D3EE" fill-opacity="0.2"/>
+  <text x="1164" y="268" font-family="Arial,sans-serif" font-size="9" fill="#22D3EE" text-anchor="middle">Ready</text>
+  <rect x="888" y="324" width="304" height="80" rx="10" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <rect x="902" y="338" width="52" height="52" rx="8" fill="url(#cover2)"/>
+  <text x="928" y="370" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">♪</text>
+  <text x="970" y="352" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8" font-weight="bold">Golden Sunrise</text>
+  <text x="970" y="370" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">Jazz · 95 BPM</text>
+  <text x="970" y="388" font-family="Arial,sans-serif" font-size="11" fill="#22D3EE">▶ 2,100 streams</text>
+  <rect x="1145" y="344" width="38" height="20" rx="10" fill="#22D3EE" fill-opacity="0.2"/>
+  <text x="1164" y="358" font-family="Arial,sans-serif" font-size="9" fill="#22D3EE" text-anchor="middle">Ready</text>
+  <rect x="888" y="414" width="304" height="80" rx="10" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <rect x="902" y="428" width="52" height="52" rx="8" fill="#1A1A26"/>
+  <text x="928" y="460" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">♩</text>
+  <text x="970" y="442" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8" font-weight="bold">Storm Bringer</text>
+  <text x="970" y="460" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">Rock · 145 BPM</text>
+  <text x="970" y="478" font-family="Arial,sans-serif" font-size="11" fill="#8B5CF6">⏳ Generating...</text>
+  <rect x="1145" y="434" width="44" height="20" rx="10" fill="#8B5CF6" fill-opacity="0.2"/>
+  <text x="1167" y="448" font-family="Arial,sans-serif" font-size="9" fill="#8B5CF6" text-anchor="middle">Generating</text>
+  <!-- Create button -->
+  <rect x="888" y="520" width="304" height="44" rx="22" fill="url(#gold)"/>
+  <text x="1040" y="547" font-family="Arial,sans-serif" font-size="14" fill="#050508" text-anchor="middle" font-weight="bold">+ Create New Track</text>
+  <!-- Bottom Tab -->
+  <rect x="870" y="618" width="340" height="58" rx="0" fill="#0D0D18" stroke="#1A1A26" stroke-width="1"/>
+  <text x="915" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">🏠</text>
+  <text x="915" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Home</text>
+  <text x="978" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">🎙</text>
+  <text x="978" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Studio</text>
+  <circle cx="1040" cy="614" r="28" fill="url(#micbtn)" stroke="#050508" stroke-width="3"/>
+  <text x="1040" y="620" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">🎙</text>
+  <text x="1102" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">📚</text>
+  <text x="1102" y="666" font-family="Arial,sans-serif" font-size="9" fill="#22D3EE" text-anchor="middle">Library</text>
+  <text x="1165" y="651" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">👤</text>
+  <text x="1165" y="666" font-family="Arial,sans-serif" font-size="9" fill="#A0A0B8" text-anchor="middle">Profile</text>
+  <text x="1040" y="694" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE" text-anchor="middle">Library Screen</text>
+  <text x="640" y="706" font-family="Arial,sans-serif" font-size="11" fill="#3A3A5A" text-anchor="middle">📱 MOBILE APP — React Native + Expo · Home, Studio &amp; Library Screens</text>
+</svg>

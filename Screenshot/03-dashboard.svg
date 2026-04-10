@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050508"/>
+      <stop offset="100%" style="stop-color:#0A0A14"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="sidebar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0A0A0F"/>
+      <stop offset="100%" style="stop-color:#0D0D16"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="240" height="720" fill="url(#sidebar)" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.15"/>
+  <!-- Logo -->
+  <text x="28" y="46" font-family="Georgia,serif" font-size="20" fill="white" font-weight="bold">♪ Musical</text>
+  <text x="120" y="46" font-family="Georgia,serif" font-size="20" fill="#F0C040" font-weight="bold">Vibe</text>
+  <line x1="20" y1="62" x2="220" y2="62" stroke="#1A1A26" stroke-width="1"/>
+  <!-- Nav Items -->
+  <rect x="12" y="76" width="216" height="40" rx="8" fill="#F0C040" fill-opacity="0.12" stroke="#F0C040" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="44" y="101" font-family="Arial,sans-serif" font-size="14" fill="#F0C040">📊 Dashboard</text>
+  <text x="44" y="141" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">🎙 Studio</text>
+  <text x="44" y="181" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">📚 Library</text>
+  <text x="44" y="221" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">🌍 Distribute</text>
+  <text x="44" y="261" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">💳 Plans</text>
+  <!-- User Card at bottom of sidebar -->
+  <rect x="12" y="640" width="216" height="64" rx="10" fill="#1A1A26" stroke="#2A2A3A" stroke-width="1"/>
+  <circle cx="44" cy="672" r="18" fill="#8B5CF6"/>
+  <text x="44" y="678" font-family="Arial,sans-serif" font-size="16" fill="white" text-anchor="middle" font-weight="bold">J</text>
+  <text x="70" y="666" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8" font-weight="bold">Jay Smith</text>
+  <text x="70" y="682" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">jay@email.com</text>
+  <!-- Top Bar -->
+  <rect x="240" y="0" width="1040" height="60" fill="#0A0A0F" fill-opacity="0.8" stroke="#1A1A26" stroke-width="1"/>
+  <text x="280" y="36" font-family="Arial,sans-serif" font-size="18" fill="white" font-weight="bold">Dashboard</text>
+  <rect x="1100" y="12" width="130" height="36" rx="18" fill="url(#gold)"/>
+  <text x="1165" y="35" font-family="Arial,sans-serif" font-size="13" fill="#050508" text-anchor="middle" font-weight="bold">+ New Track</text>
+  <!-- Welcome -->
+  <text x="280" y="110" font-family="Georgia,serif" font-size="24" fill="white" font-weight="bold">Welcome back, <tspan fill="#F0C040">Jay</tspan> 🎵</text>
+  <text x="280" y="136" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">Ready to create your next hit?</text>
+  <!-- Stats Grid -->
+  <rect x="280" y="155" width="220" height="110" rx="12" fill="#12121A" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="310" y="188" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">🎵 Tracks Generated</text>
+  <text x="310" y="230" font-family="Arial,sans-serif" font-size="36" fill="#F0C040" font-weight="bold">47</text>
+  <text x="310" y="252" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE">+3 this month</text>
+  <rect x="520" y="155" width="220" height="110" rx="12" fill="#12121A" stroke="#8B5CF6" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="550" y="188" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">▶ Total Streams</text>
+  <text x="550" y="230" font-family="Arial,sans-serif" font-size="36" fill="#8B5CF6" font-weight="bold">18.4K</text>
+  <text x="550" y="252" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE">+12% this week</text>
+  <rect x="760" y="155" width="220" height="110" rx="12" fill="#12121A" stroke="#22D3EE" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="790" y="188" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">💰 Revenue Earned</text>
+  <text x="790" y="230" font-family="Arial,sans-serif" font-size="36" fill="#22D3EE" font-weight="bold">$284</text>
+  <text x="790" y="252" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE">+$42 this month</text>
+  <rect x="1000" y="155" width="220" height="110" rx="12" fill="#12121A" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="1030" y="188" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">🌍 Distributions</text>
+  <text x="1030" y="230" font-family="Arial,sans-serif" font-size="36" fill="#F0C040" font-weight="bold">12</text>
+  <text x="1030" y="252" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE">Active on 8 platforms</text>
+  <!-- Recent Tracks -->
+  <text x="280" y="302" font-family="Arial,sans-serif" font-size="16" fill="white" font-weight="bold">Recent Tracks</text>
+  <!-- Track rows -->
+  <rect x="280" y="318" width="700" height="64" rx="10" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <rect x="296" y="330" width="40" height="40" rx="8" fill="#8B5CF6"/>
+  <text x="316" y="355" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">♫</text>
+  <text x="354" y="346" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" font-weight="bold">Midnight Groove</text>
+  <text x="354" y="366" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">Electronic · 128 BPM · Jan 10</text>
+  <rect x="880" y="336" width="60" height="22" rx="11" fill="#22D3EE" fill-opacity="0.2"/>
+  <text x="910" y="351" font-family="Arial,sans-serif" font-size="11" fill="#22D3EE" text-anchor="middle">Ready</text>
+  <rect x="280" y="392" width="700" height="64" rx="10" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <rect x="296" y="404" width="40" height="40" rx="8" fill="#F0C040"/>
+  <text x="316" y="429" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">♪</text>
+  <text x="354" y="420" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" font-weight="bold">Golden Sunrise</text>
+  <text x="354" y="440" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">Jazz · 95 BPM · Jan 8</text>
+  <rect x="880" y="410" width="60" height="22" rx="11" fill="#22D3EE" fill-opacity="0.2"/>
+  <text x="910" y="425" font-family="Arial,sans-serif" font-size="11" fill="#22D3EE" text-anchor="middle">Ready</text>
+  <rect x="280" y="466" width="700" height="64" rx="10" fill="#12121A" stroke="#1A1A26" stroke-width="1"/>
+  <rect x="296" y="478" width="40" height="40" rx="8" fill="#22D3EE"/>
+  <text x="316" y="503" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">♩</text>
+  <text x="354" y="494" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8" font-weight="bold">Storm Bringer</text>
+  <text x="354" y="514" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">Rock · 145 BPM · Jan 5</text>
+  <rect x="880" y="484" width="80" height="22" rx="11" fill="#8B5CF6" fill-opacity="0.3"/>
+  <text x="920" y="499" font-family="Arial,sans-serif" font-size="11" fill="#8B5CF6" text-anchor="middle">Generating</text>
+  <!-- Quick Actions -->
+  <text x="1000" y="302" font-family="Arial,sans-serif" font-size="16" fill="white" font-weight="bold">Quick Actions</text>
+  <rect x="1000" y="318" width="220" height="70" rx="10" fill="#12121A" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="1020" y="352" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8">🎙 Record New Track</text>
+  <text x="1020" y="372" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">Start creating now</text>
+  <rect x="1000" y="398" width="220" height="70" rx="10" fill="#12121A" stroke="#8B5CF6" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="1020" y="432" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8">🌍 Distribute Music</text>
+  <text x="1020" y="452" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">Reach 150+ platforms</text>
+  <rect x="1000" y="478" width="220" height="70" rx="10" fill="#12121A" stroke="#22D3EE" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="1020" y="512" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8">⬇ Download Tracks</text>
+  <text x="1020" y="532" font-family="Arial,sans-serif" font-size="11" fill="#A0A0B8">MP3, FLAC, WAV</text>
+  <!-- Label -->
+  <text x="640" y="706" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A" text-anchor="middle">📊 DASHBOARD — Overview with Stats, Recent Tracks &amp; Quick Actions</text>
+</svg>

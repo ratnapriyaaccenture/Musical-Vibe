@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050508"/>
+      <stop offset="100%" style="stop-color:#0A0A14"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6"/>
+      <stop offset="100%" style="stop-color:#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8B5CF6"/>
+      <stop offset="50%" style="stop-color:#22D3EE"/>
+      <stop offset="100%" style="stop-color:#F0C040"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="240" height="720" fill="#0A0A0F" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.15"/>
+  <text x="28" y="46" font-family="Georgia,serif" font-size="20" fill="white" font-weight="bold">♪ Musical<tspan fill="#F0C040"> Vibe</tspan></text>
+  <rect x="12" y="108" width="216" height="40" rx="8" fill="#F0C040" fill-opacity="0.12" stroke="#F0C040" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="44" y="133" font-family="Arial,sans-serif" font-size="14" fill="#F0C040">🎙 Studio</text>
+  <!-- Top Bar -->
+  <rect x="240" y="0" width="1040" height="60" fill="#0A0A0F" fill-opacity="0.8"/>
+  <text x="280" y="36" font-family="Arial,sans-serif" font-size="18" fill="white" font-weight="bold">Studio</text>
+  <circle cx="680" cy="30" r="12" fill="#F0C040" fill-opacity="0.3"/>
+  <text x="680" y="35" font-family="Arial,sans-serif" font-size="11" fill="#F0C040" text-anchor="middle">✓</text>
+  <circle cx="720" cy="30" r="12" fill="#F0C040" fill-opacity="0.3"/>
+  <text x="720" y="35" font-family="Arial,sans-serif" font-size="11" fill="#F0C040" text-anchor="middle">✓</text>
+  <circle cx="760" cy="30" r="12" fill="#F0C040" fill-opacity="0.3"/>
+  <text x="760" y="35" font-family="Arial,sans-serif" font-size="11" fill="#F0C040" text-anchor="middle">✓</text>
+  <circle cx="800" cy="30" r="12" fill="#F0C040"/>
+  <text x="800" y="35" font-family="Arial,sans-serif" font-size="11" fill="#050508" text-anchor="middle" font-weight="bold">4</text>
+  <!-- Main Card -->
+  <rect x="280" y="78" width="960" height="580" rx="20" fill="#12121A" stroke="#F0C040" stroke-width="0.8" stroke-opacity="0.3"/>
+  <!-- Success -->
+  <text x="760" y="125" font-family="Arial,sans-serif" font-size="36" text-anchor="middle">🎉</text>
+  <text x="760" y="160" font-family="Georgia,serif" font-size="26" fill="white" text-anchor="middle" font-weight="bold">Your Track is Ready!</text>
+  <!-- Cover + Info -->
+  <rect x="320" y="180" width="180" height="180" rx="16" fill="url(#cover)"/>
+  <text x="410" y="278" font-family="Arial,sans-serif" font-size="64" text-anchor="middle">♫</text>
+  <!-- Track Info -->
+  <text x="540" y="215" font-family="Georgia,serif" font-size="22" fill="white" font-weight="bold">Midnight Groove</text>
+  <text x="540" y="242" font-family="Arial,sans-serif" font-size="14" fill="#A0A0B8">Pop · Electronic · Energetic</text>
+  <!-- Metadata badges -->
+  <rect x="540" y="258" width="80" height="28" rx="14" fill="#1A1A26" stroke="#F0C040" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="580" y="277" font-family="Courier New,monospace" font-size="12" fill="#F0C040" text-anchor="middle">128 BPM</text>
+  <rect x="632" y="258" width="80" height="28" rx="14" fill="#1A1A26" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="672" y="277" font-family="Arial,sans-serif" font-size="12" fill="#8B5CF6" text-anchor="middle">C Major</text>
+  <rect x="724" y="258" width="90" height="28" rx="14" fill="#1A1A26" stroke="#22D3EE" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="769" y="277" font-family="Arial,sans-serif" font-size="12" fill="#22D3EE" text-anchor="middle">3:42 min</text>
+  <!-- Waveform Player -->
+  <rect x="320" y="380" width="880" height="90" rx="12" fill="#0A0A0F" stroke="#1A1A26" stroke-width="1"/>
+  <!-- Play button -->
+  <circle cx="366" cy="425" r="26" fill="url(#gold)"/>
+  <text x="368" y="431" font-family="Arial,sans-serif" font-size="22" fill="#050508" text-anchor="middle">▶</text>
+  <!-- Waveform in player -->
+  <g transform="translate(410,400)">
+    <rect x="0" y="25" width="5" height="30" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="10" y="10" width="5" height="60" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="20" y="5" width="5" height="70" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="30" y="15" width="5" height="50" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="40" y="0" width="5" height="80" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="50" y="12" width="5" height="56" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="60" y="22" width="5" height="36" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="70" y="6" width="5" height="68" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="80" y="18" width="5" height="44" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="90" y="3" width="5" height="74" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="100" y="14" width="5" height="52" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="110" y="1" width="5" height="78" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="120" y="20" width="5" height="40" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="130" y="7" width="5" height="66" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="140" y="0" width="5" height="80" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="150" y="13" width="5" height="54" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <rect x="160" y="4" width="5" height="72" rx="2.5" fill="url(#wave)" opacity="0.9"/>
+    <!-- Playhead -->
+    <line x1="170" y1="0" x2="170" y2="80" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="170" y="20" width="5" height="60" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="180" y="8" width="5" height="64" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="190" y="22" width="5" height="36" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="200" y="10" width="5" height="60" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="210" y="2" width="5" height="76" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="220" y="15" width="5" height="50" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="230" y="5" width="5" height="70" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="240" y="18" width="5" height="44" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="250" y="0" width="5" height="80" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="260" y="12" width="5" height="56" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="270" y="6" width="5" height="68" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="280" y="19" width="5" height="42" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="290" y="3" width="5" height="74" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="300" y="11" width="5" height="58" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="310" y="0" width="5" height="80" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="320" y="16" width="5" height="48" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="330" y="4" width="5" height="72" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="340" y="9" width="5" height="62" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="350" y="21" width="5" height="38" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="360" y="1" width="5" height="78" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="370" y="14" width="5" height="52" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="380" y="7" width="5" height="66" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="390" y="23" width="5" height="34" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="400" y="10" width="5" height="60" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="410" y="0" width="5" height="80" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="420" y="17" width="5" height="46" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="430" y="5" width="5" height="70" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="440" y="11" width="5" height="58" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="450" y="0" width="5" height="80" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="460" y="20" width="5" height="40" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="470" y="6" width="5" height="68" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="480" y="13" width="5" height="54" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="490" y="2" width="5" height="76" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="500" y="18" width="5" height="44" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="510" y="8" width="5" height="64" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+    <rect x="520" y="0" width="5" height="80" rx="2.5" fill="#A0A0B8" opacity="0.4"/>
+  </g>
+  <text x="425" y="468" font-family="Courier New,monospace" font-size="12" fill="#A0A0B8">1:18</text>
+  <text x="1140" y="468" font-family="Courier New,monospace" font-size="12" fill="#A0A0B8">3:42</text>
+  <!-- Action Buttons -->
+  <rect x="320" y="494" width="180" height="46" rx="23" fill="none" stroke="#F0C040" stroke-width="1.5"/>
+  <text x="410" y="522" font-family="Arial,sans-serif" font-size="13" fill="#F0C040" text-anchor="middle">🎙 Record Again</text>
+  <rect x="522" y="494" width="180" height="46" rx="23" fill="#1A1A26" stroke="#22D3EE" stroke-width="1.5"/>
+  <text x="612" y="522" font-family="Arial,sans-serif" font-size="13" fill="#22D3EE" text-anchor="middle">⬇ Download MP3</text>
+  <rect x="724" y="494" width="200" height="46" rx="23" fill="url(#gold)"/>
+  <text x="824" y="522" font-family="Arial,sans-serif" font-size="13" fill="#050508" text-anchor="middle" font-weight="bold">🌍 Distribute Now</text>
+  <!-- Tips -->
+  <rect x="320" y="556" width="880" height="78" rx="10" fill="#0A0A0F" stroke="#F0C040" stroke-width="0.5" stroke-opacity="0.2"/>
+  <text x="340" y="578" font-family="Arial,sans-serif" font-size="12" fill="#F0C040" font-weight="bold">✨ Next Steps</text>
+  <text x="340" y="598" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">• Edit track metadata  • Submit to 150+ streaming platforms  • Download FLAC for best quality  • Track your streams &amp; royalties</text>
+  <text x="760" y="706" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A" text-anchor="middle">🎧 STUDIO STEP 4 — Track Preview with Waveform Player &amp; Distribution Actions</text>
+</svg>

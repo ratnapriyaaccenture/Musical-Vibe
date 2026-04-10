@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050508"/>
+      <stop offset="100%" style="stop-color:#0D0A1F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F0C040"/>
+      <stop offset="100%" style="stop-color:#C9962D"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A26" stop-opacity="0.9"/>
+      <stop offset="100%" style="stop-color:#12121A" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Ambient glow circles -->
+  <circle cx="200" cy="200" r="300" fill="#8B5CF6" opacity="0.06"/>
+  <circle cx="1080" cy="520" r="250" fill="#F0C040" opacity="0.05"/>
+  <!-- Left Panel: Login -->
+  <rect x="100" y="80" width="480" height="560" rx="20" fill="url(#card)" stroke="#F0C040" stroke-width="0.8" stroke-opacity="0.25"/>
+  <text x="340" y="140" font-family="Georgia,serif" font-size="24" fill="#F0C040" text-anchor="middle" font-weight="bold">♪ Musical Vibe</text>
+  <text x="340" y="175" font-family="Arial,sans-serif" font-size="20" fill="white" text-anchor="middle" font-weight="bold">Welcome Back</text>
+  <text x="340" y="200" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">Sign in to continue creating music</text>
+  <!-- Email Field -->
+  <text x="148" y="248" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">Email Address</text>
+  <rect x="140" y="256" width="400" height="44" rx="8" fill="#0A0A0F" stroke="#F0C040" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="164" y="282" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8">user@example.com</text>
+  <!-- Password Field -->
+  <text x="148" y="328" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">Password</text>
+  <rect x="140" y="336" width="400" height="44" rx="8" fill="#0A0A0F" stroke="#3A3A5A" stroke-width="1"/>
+  <text x="164" y="362" font-family="Arial,sans-serif" font-size="14" fill="#3A3A5A">••••••••••••</text>
+  <!-- Forgot Password -->
+  <text x="540" y="404" font-family="Arial,sans-serif" font-size="12" fill="#F0C040" text-anchor="end">Forgot password?</text>
+  <!-- Sign In Button -->
+  <rect x="140" y="416" width="400" height="48" rx="24" fill="url(#gold)"/>
+  <text x="340" y="446" font-family="Arial,sans-serif" font-size="15" fill="#050508" text-anchor="middle" font-weight="bold">Sign In</text>
+  <!-- Divider -->
+  <line x1="140" y1="488" x2="290" y2="488" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="340" y="492" font-family="Arial,sans-serif" font-size="12" fill="#3A3A5A" text-anchor="middle">or continue with</text>
+  <line x1="390" y1="488" x2="540" y2="488" stroke="#2A2A3A" stroke-width="1"/>
+  <!-- Social -->
+  <rect x="140" y="506" width="190" height="40" rx="8" fill="#1A1A26" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="235" y="531" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8" text-anchor="middle">G  Google</text>
+  <rect x="350" y="506" width="190" height="40" rx="8" fill="#1A1A26" stroke="#2A2A3A" stroke-width="1"/>
+  <text x="445" y="531" font-family="Arial,sans-serif" font-size="13" fill="#F4F4F8" text-anchor="middle">⬛ GitHub</text>
+  <text x="340" y="588" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">Don't have an account? <tspan fill="#F0C040">Sign up free</tspan></text>
+  <!-- Right Panel: Register -->
+  <rect x="700" y="80" width="480" height="560" rx="20" fill="url(#card)" stroke="#8B5CF6" stroke-width="0.8" stroke-opacity="0.3"/>
+  <text x="940" y="140" font-family="Georgia,serif" font-size="24" fill="#8B5CF6" text-anchor="middle" font-weight="bold">♪ Musical Vibe</text>
+  <text x="940" y="175" font-family="Arial,sans-serif" font-size="20" fill="white" text-anchor="middle" font-weight="bold">Create Account</text>
+  <text x="940" y="200" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">Join 500K+ creators worldwide</text>
+  <!-- Name Field -->
+  <text x="748" y="248" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">Display Name</text>
+  <rect x="740" y="256" width="400" height="44" rx="8" fill="#0A0A0F" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="764" y="282" font-family="Arial,sans-serif" font-size="14" fill="#F4F4F8">Your Artist Name</text>
+  <!-- Email Field -->
+  <text x="748" y="322" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">Email Address</text>
+  <rect x="740" y="330" width="400" height="44" rx="8" fill="#0A0A0F" stroke="#3A3A5A" stroke-width="1"/>
+  <text x="764" y="356" font-family="Arial,sans-serif" font-size="14" fill="#3A3A5A">your@email.com</text>
+  <!-- Password Field -->
+  <text x="748" y="396" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">Password (min 8 chars)</text>
+  <rect x="740" y="404" width="400" height="44" rx="8" fill="#0A0A0F" stroke="#3A3A5A" stroke-width="1"/>
+  <text x="764" y="430" font-family="Arial,sans-serif" font-size="14" fill="#3A3A5A">••••••••</text>
+  <!-- Terms -->
+  <rect x="740" y="464" width="14" height="14" rx="3" fill="#8B5CF6"/>
+  <text x="764" y="476" font-family="Arial,sans-serif" font-size="12" fill="#A0A0B8">I agree to the <tspan fill="#F0C040">Terms of Service</tspan> and <tspan fill="#F0C040">Privacy Policy</tspan></text>
+  <!-- Create Button -->
+  <rect x="740" y="490" width="400" height="48" rx="24" fill="#8B5CF6"/>
+  <text x="940" y="520" font-family="Arial,sans-serif" font-size="15" fill="white" text-anchor="middle" font-weight="bold">Create Free Account</text>
+  <text x="940" y="578" font-family="Arial,sans-serif" font-size="13" fill="#A0A0B8" text-anchor="middle">Already have an account? <tspan fill="#F0C040">Sign in</tspan></text>
+  <!-- Label -->
+  <text x="640" y="700" font-family="Arial,sans-serif" font-size="13" fill="#3A3A5A" text-anchor="middle">🔐 AUTHENTICATION — Login &amp; Registration with Glass Morphism Design</text>
+</svg>

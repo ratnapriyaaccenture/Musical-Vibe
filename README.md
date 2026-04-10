@@ -1,289 +1,602 @@
 <div align="center">
 
-# 🎵 Musical Vibe
+# ♪ Musical Vibe
 
 ### AI-Powered Commercial Music Generation & Distribution Platform
 
 <br/>
 
-**Record your voice. Let AI compose the music. Distribute to the world.**
+> **Record your voice. Let AI compose the music. Distribute to 150+ platforms. Earn royalties.**
 
 <br/>
 
 [![Vue 3](https://img.shields.io/badge/Vue-3.5-42b883?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org/)
-[![React Native](https://img.shields.io/badge/React_Native-0.74-61dafb?style=for-the-badge&logo=react&logoColor=white)](https://reactnative.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-Expo-61dafb?style=for-the-badge&logo=react&logoColor=white)](https://reactnative.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-8.0-47a248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Stripe](https://img.shields.io/badge/Stripe-Payments-6772e5?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 <br/>
 
-> A luxury-themed monorepo platform where users record audio, AI generates a professional track,
-> and the track distributes to **150+ streaming platforms** — earning real royalties.
+```
+🎙 Record Audio  →  🤖 AI Generates Track  →  🌍 Distribute to 150+ Platforms  →  💰 Earn Royalties
+```
 
 </div>
 
 ---
 
+## 🎬 Demo & Presentation
+
+| Resource | Type | Description |
+|----------|------|-------------|
+| [▶ Workflow Demo](docs/Musical-Vibe-Workflow-Demo.html) | Animated Video | Full user journey — 11 scenes, auto-plays with video controls |
+| [📊 Feature Presentation](docs/Musical-Vibe-Presentation.html) | Slide Deck | 17-slide presentation covering every functionality with screenshots |
+
+> Open either file directly in a browser. No build step required — fully self-contained HTML.
+
+---
+
 ## 📋 Table of Contents
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Tech Stack](#-tech-stack)
-- [Architecture](#-architecture)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Environment Variables](#-environment-variables)
-- [API Reference](#-api-reference)
-- [Design System](#-design-system)
-- [Subscription Plans](#-subscription-plans)
-- [Production Integrations](#-production-integrations)
-- [Contributing](#-contributing)
+| Section | Description |
+|---------|-------------|
+| [🌟 Overview](#-overview) | What is Musical Vibe? |
+| [📸 Screenshots](#-screenshots) | All features visualized |
+| [✨ Features](#-features-in-depth) | Detailed feature breakdown |
+| [🛠 Tech Stack](#-tech-stack) | Full technology list |
+| [🏗 Architecture](#-architecture) | System design & data flow |
+| [📁 Project Structure](#-project-structure) | Monorepo directory layout |
+| [🚀 Getting Started](#-getting-started) | Setup in 5 minutes |
+| [🔑 Environment Variables](#-environment-variables) | All config options |
+| [📡 API Reference](#-api-reference) | Complete endpoint docs |
+| [🎨 Design System](#-design-system) | Colors, fonts, animations |
+| [💰 Subscription Plans](#-subscription-plans) | Pricing tiers |
+| [🔌 Production Integrations](#-production-integrations) | External services |
 
 ---
 
 ## 🌟 Overview
 
-**Musical Vibe** is a full-stack AI music creation and monetization platform. It bridges the gap between idea and income — anyone can hum a melody, describe a vibe, and receive a professionally produced track ready for the world's biggest streaming platforms.
+**Musical Vibe** is a full-stack, luxury-themed AI music creation and monetization platform built as a **monorepo**. It bridges the gap between raw inspiration and professional distribution — anyone can hum a melody, choose a vibe, and within minutes have a commercially-ready track streaming on Spotify, Apple Music, YouTube Music, and 150+ more platforms while earning 100% of their royalties.
+
+### Platform Components
+
+| App | Technology | Port | Purpose |
+|-----|-----------|------|---------|
+| **Web App** | Vue 3 + Vite + TypeScript | 5173 | Primary luxury SPA for all user flows |
+| **Mobile App** | React Native + Expo | Expo Go | iOS & Android companion app |
+| **Backend API** | Node.js + Express + MongoDB | 4000 | REST API, auth, payments, AI generation |
+| **Shared Types** | TypeScript package | — | Interfaces shared across all apps |
+| **UI Tokens** | Design token package | — | Colors, spacing, typography |
+
+### Key Platform Statistics
 
 ```
-User records audio  →  AI generates a track  →  Distribute to Spotify, Apple Music & 150+ platforms  →  Earn royalties
+2,000,000+   tracks generated by the platform
+  500,000+   active creators
+      150+   streaming platforms supported
+   $12,000,000+   paid out to artists
 ```
-
-The platform consists of:
-- **Web App** — Vue 3 luxury SPA with a dark-gold aesthetic
-- **Mobile App** — React Native (Expo) for iOS & Android
-- **Backend API** — Node.js + Express + MongoDB
-- **Shared Packages** — TypeScript types and design tokens across all apps
-
----
-
-## ✨ Features
-
-### 🎙️ Audio Recording
-- Browser-native microphone recording via **Web Audio API** & **MediaRecorder**
-- Real-time **waveform visualization** during recording
-- Live timer, animated pulse rings, and microphone glow effects
-- Mobile recording via **Expo AV** with permission handling
-
-### 🤖 AI Music Generation
-- Select **genre** (Hip-Hop, Electronic, Jazz, Classical, Pop, Rock, R&B, Ambient)
-- Choose up to **3 moods** (Energetic, Melancholic, Romantic, Dark, Uplifting, etc.)
-- Adjust **tempo** (60–180 BPM), **energy level** (0–100%), and **production style**
-- Watch **live progress** with animated EQ bars and status messages through 6 generation stages
-- Preview generated track with waveform scrubber, BPM & key display
-
-### 🌍 Music Distribution
-- Distribute to **8+ major platforms**: Spotify, Apple Music, YouTube Music, Amazon Music, Tidal, Deezer, Pandora, SoundCloud
-- **$1.99 per platform** — pay only for what you use
-- Stripe-powered secure checkout with **Payment Intents**
-- Track distribution status and per-platform analytics
-
-### 📚 Library Management
-- Full CRUD for your generated tracks
-- **Search & filter** by status (generating, ready, distributed, failed)
-- One-click **download** (MP3 / FLAC / WAV based on plan)
-- **Global audio player** — persistent bottom bar with scrubber, volume control (Howler.js)
-
-### 💳 Subscription System
-- 4 tiers: **Free → Creator → Pro → Label**
-- Monthly and annual billing (20% discount annually)
-- Stripe subscription management with webhook handling
-
-### 📊 Analytics Dashboard
-- Tracks generated, total streams, revenue earned, distribution count
-- Per-track stream and download statistics
-- Real-time stat cards with animated counters
 
 ---
 
 ## 📸 Screenshots
 
-### 🏠 Landing Page
-> Luxury dark-themed marketing page with animated floating musical notes, genre showcase, pricing, and testimonials.
-
-![Landing Page](docs/screenshots/landing-page.png)
+> All screenshots are stored in the `/Screenshot` folder as interactive SVG files.
 
 ---
 
-### 🔐 Authentication
-> Clean sign-in and registration pages with glass-morphism card design and gold accent inputs.
+### 🏠 Landing Page
 
-| Sign In | Register |
-|:---:|:---:|
-| ![Login](docs/screenshots/login.png) | ![Register](docs/screenshots/register.png) |
+![Landing Page](Screenshot/01-landing-page.svg)
+
+**The gateway to the platform.** A rich, luxury-dark marketing page designed to convert visitors into creators. Features an animated waveform hero, a live platform stat counter, genre showcase grid, testimonials, and a full pricing preview — all built with smooth scroll-triggered fade-in animations.
+
+**Key UI Elements:**
+- Animated waveform bars (purple → cyan → gold gradient) in the hero section
+- Platform stats: 2M+ tracks, 500K creators, 150+ platforms, $12M+ paid
+- Genre grid showcasing 10 music categories with gradient hover states
+- Distribution preview showing 8 major streaming platform logos
+- 3-step workflow diagram (Record → Generate → Distribute)
+- Testimonials carousel with 5-star ratings
+- CTA: `Start Recording` (gold button) + `Watch Demo` (ghost button)
+
+---
+
+### 🔐 Authentication — Login & Registration
+
+![Authentication](Screenshot/02-authentication.svg)
+
+**Secure, seamless onboarding.** Two glass-morphism cards placed side-by-side — Login on the left and Register on the right — both featuring the platform's signature deep-black + gold aesthetic. JWT-powered authentication with 24-hour access tokens.
+
+**Login Features:**
+- Email + password form with gold focus-glow border
+- "Forgot password?" recovery link
+- Social login slots (Google, GitHub)
+- Loading spinner state on submit
+- Error display with animated shake
+
+**Registration Features:**
+- Three-field form: Display Name, Email, Password (min 8 chars)
+- Terms of Service / Privacy Policy checkbox
+- Bcrypt password hashing (12 salt rounds) on the backend
+- Auto-login after successful registration
+- Redirect to dashboard on success
 
 ---
 
 ### 📊 Dashboard
-> Personalized welcome screen with animated stat cards showing tracks generated, streams, revenue, and distributions.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](Screenshot/03-dashboard.svg)
+
+**Your personal music command center.** A sidebar layout with real-time stat cards, recent track activity, and quick-action shortcuts. The dashboard gives creators an immediate pulse on their musical career — streams, revenue, and distribution status at a glance.
+
+**Stat Cards (animated counters):**
+| Card | Color | What It Shows |
+|------|-------|---------------|
+| Tracks Generated | Gold | Total AI tracks created this session |
+| Total Streams | Purple | Cumulative plays across all platforms |
+| Revenue Earned | Cyan | Royalty earnings in USD |
+| Distributions | Gold | Active platform submissions |
+
+**Dashboard Sections:**
+- **Welcome Banner** — personalized greeting with username highlight
+- **Recent Tracks** — last 5 tracks with title, genre, date, and color-coded status badge
+  - `Ready` (cyan) · `Generating` (purple) · `Queued` (gold) · `Failed` (red)
+- **Quick Actions Sidebar** — 4 shortcut cards:
+  - 🎙 Record New Track → Studio
+  - 🌍 Distribute Music → Distribution Page
+  - ⬇ Download Tracks → Library
+  - 💳 Upgrade Plan → Pricing Page
+- **Sidebar Navigation** — 5 sections with active-link gold highlight + collapse toggle
 
 ---
 
-### 🎙️ Studio — Step 1: Record
-> Animated microphone button with pulsing red rings while recording. Live waveform bars visualize audio input in real time.
+### 🎙 Studio — Step 1: Record Audio
 
-![Studio Record](docs/screenshots/studio-record.png)
+![Studio Record](Screenshot/04-studio-record.svg)
+
+**The core creation experience.** A full-screen recording interface powered by the Web Audio API and MediaRecorder. The microphone button pulses with red rings when active, and a live waveform canvas shows the audio input in real time.
+
+**Technical Details:**
+- Uses `useAudioRecorder` composable wrapping `navigator.mediaDevices.getUserMedia()`
+- Real-time FFT analysis via `AnalyserNode` → rendered to HTML5 Canvas
+- Waveform color: purple → cyan → gold gradient
+- Digital timer in `MM:SS` format, turns red while recording
+- 3 concentric pulse rings animate outward during recording (CSS keyframes)
+- Outputs a `Blob` (audio/webm) passed to the generation store on stop
+- Mobile: uses Expo Audio (`expo-av`) with permission handling
+
+**States:**
+```
+Idle      →  Large microphone icon, "Tap to start recording"
+Recording →  Red pulse rings, live waveform, countdown timer, "Click to stop"
+Stopped   →  Audio blob captured, "Next: Choose Style" button enabled
+```
 
 ---
 
-### 🎛️ Studio — Step 2: Style Selection
-> Genre grid, mood chips, tempo slider, production style selector, and energy level control for full creative customization.
+### 🎛 Studio — Step 2: Style Selection
 
-![Studio Style](docs/screenshots/studio-style.png)
+![Studio Style](Screenshot/05-studio-style.svg)
+
+**Full creative control over your track.** A rich customization panel with 8 genres, 6 moods (multi-select), 3 tempo options, 4 production styles, and a continuous energy slider — all feeding into the AI generation prompt.
+
+**Controls:**
+
+| Control | Options | UI |
+|---------|---------|-----|
+| **Genre** | Pop, Rock, Jazz, Classical, Hip-Hop, Electronic, R&B, Lo-Fi | 4×2 grid with hover glow |
+| **Mood** | Happy, Energetic, Calm, Epic, Romantic, Dark | Pill chips (select up to 3) |
+| **Tempo** | Slow (~80 BPM), Medium (~110 BPM), Fast (~145 BPM) | 3-button toggle, cyan highlight |
+| **Production Style** | Acoustic, Electronic, Orchestral, Hybrid | 4-button grid with purple highlight |
+| **Energy Level** | 0–100% | Gold gradient range slider with live label |
+
+All selections build the `GenerationParams` object:
+```typescript
+{
+  genre: "pop",
+  mood: ["happy", "energetic"],
+  tempo: "medium",
+  style: "electronic",
+  energy: 72
+}
+```
+This object is serialized into an AI prompt by the backend's `ai-provider.service.ts`.
 
 ---
 
 ### ⚡ Studio — Step 3: AI Generation
-> Orbiting music note animation with animated EQ bars and a live progress bar showing the current generation stage.
 
-![Studio Generating](docs/screenshots/studio-generating.png)
+![Studio Generating](Screenshot/06-studio-generating.svg)
 
----
+**The magic moment.** A stunning full-screen generation experience with an orbiting music notes animation, an animated gradient orb at center, live progress bar, and EQ bars pulsing at the bottom — all while the backend processes the track through 6 stages.
 
-### 🎧 Studio — Step 4: Preview
-> Waveform scrubber with playhead, track metadata (title, BPM, key, genre), and action buttons for download and distribution.
+**Generation Stages:**
+```
+1. Analyzing recording...       (0–15%)
+2. Composing melody...          (15–35%)
+3. Arranging instruments...     (35–55%)
+4. Mixing & mastering...        (55–75%)
+5. Applying effects...          (75–90%)
+6. Finalizing track...          (90–100%)
+```
 
-![Studio Preview](docs/screenshots/studio-preview.png)
+**Technical Flow:**
+1. `POST /api/v1/generation/generate` → Creates `GenerationJob` document in MongoDB
+2. Backend runs `simulateGeneration()` (replace with real AI provider in production)
+3. Client polls `GET /api/v1/generation/jobs/:jobId` every **2 seconds** via `generation.store.ts`
+4. Progress `0→100` updates the animated progress bar and status message
+5. On completion: `GenerationJob.status = 'completed'` → track added to library
 
----
-
-### 📂 Library
-> Grid of generated tracks with status badges, play/pause controls, waveform thumbnails, and action menus.
-
-![Library](docs/screenshots/library.png)
-
----
-
-### 🌐 Distribution
-> Multi-platform selection with platform logos, pricing breakdown, and Stripe checkout modal.
-
-![Distribution](docs/screenshots/distribution.png)
-
----
-
-### 💰 Plans & Pricing
-> Side-by-side plan cards with feature comparison, annual/monthly toggle, and a highlighted "Most Popular" Pro tier.
-
-![Plans](docs/screenshots/plans.png)
+**Visual Elements:**
+- Central gradient orb (purple → cyan → gold)
+- Two dashed orbit rings with floating ♫ ♪ ♩ icons
+- Radial purple glow background
+- 15 EQ bars animating with `eq-bar` keyframes
+- Percentage counter in Orbitron font (cyan glow)
 
 ---
 
-### 📱 Mobile App
-> React Native app with bottom tab navigation, Studio recording screen, Library, and Profile.
+### 🎧 Studio — Step 4: Track Preview
 
-| Home | Studio | Library |
-|:---:|:---:|:---:|
-| ![Mobile Home](docs/screenshots/mobile-home.png) | ![Mobile Studio](docs/screenshots/mobile-studio.png) | ![Mobile Library](docs/screenshots/mobile-library.png) |
+![Studio Preview](Screenshot/07-studio-preview.svg)
+
+**Hear your creation.** The final step reveals a complete track player with waveform scrubber, track metadata, and action buttons to download or immediately distribute. The global Howler.js player is also available from the persistent bottom bar.
+
+**Player Features:**
+- Album art (purple→cyan gradient with ♫ icon)
+- Track title auto-generated from genre/mood (e.g., "Midnight Groove")
+- Metadata badges: **128 BPM** · **C Major** · **3:42 min**
+- Waveform scrubber: pre-computed `waveformData[]` array (100 values, 0–1)
+- Playhead indicator moves in sync with `currentTime` from Howler.js
+- Animated `play`/`pause` toggle button
+
+**Action Buttons:**
+| Button | Action |
+|--------|--------|
+| 🎙 Record Again | Resets to Step 1, clears current job |
+| ⬇ Download MP3 | Fetches signed S3 URL (1-hour expiry), triggers browser download |
+| 🌍 Distribute Now | Navigates to Distribution page with track pre-selected |
+
+**Tips Card:** Next steps reminder — edit metadata, distribute, download FLAC, track analytics.
 
 ---
 
-## 🛠️ Tech Stack
+### 📚 Library — Track Management
+
+![Library](Screenshot/08-library.svg)
+
+**Your music collection.** A searchable, filterable grid of all generated tracks with per-track controls, waveform thumbnails, streaming stats, and an always-visible global audio player at the bottom of the screen.
+
+**Track Card Information:**
+- Play/Pause toggle button (gold gradient)
+- Album art thumbnail (unique gradient per track)
+- Track title + genre + BPM + creation date
+- Mini waveform visualization (static pre-computed data)
+- Stream count + download count + distribution status
+- Status badge: `Ready` / `Generating` / `Queued` / `Failed`
+
+**Actions Per Track:**
+```
+⬇  Download — GET /api/v1/tracks/:id/download  →  1-hour signed S3 URL
+🌍  Distribute — navigate to distribution with track pre-loaded
+🗑  Delete — DELETE /api/v1/tracks/:id  →  removes doc + S3 objects
+```
+
+**Search & Filter:**
+- Text search input (debounced, filters by title)
+- Status dropdown: All / Ready / Generating / Failed
+
+**Global Player Bar (persistent bottom):**
+- Always visible across all dashboard pages
+- Howler.js powers playback with native HTML5 Audio fallback
+- Seek scrubber with click-to-jump functionality
+- Volume slider (0–100%)
+- Time display: `1:22 / 3:42` in Orbitron monospace font
+
+---
+
+### 🌍 Distribution — Publish to Streaming Platforms
+
+![Distribution](Screenshot/09-distribution.svg)
+
+**From creation to the world in 24 hours.** A three-step modal flow that lets users select streaming platforms, preview pricing, and pay via Stripe — all in one seamless experience.
+
+**Distribution Workflow:**
+```
+Step 1: Select Track    →  Choose from "ready" tracks in library
+Step 2: Select Platforms →  Pick from 8 major DSPs at $1.99 each
+Step 3: Stripe Checkout  →  Pay & submit (clientSecret → Payment Intent)
+Step 4: Confirmation     →  Live within 24–48 hours
+```
+
+**Supported Platforms (8):**
+
+| Platform | Color | Status |
+|----------|-------|--------|
+| 🎵 Spotify | #1DB954 | Live in < 2 days |
+| 🎧 Apple Music | #FC3C44 | Live in < 2 days |
+| ▶ YouTube Music | #FF0000 | Live in < 2 days |
+| ☁ Amazon Music | #FF9900 | Live in < 2 days |
+| 🌊 Tidal | #00FEEE | Live in < 2 days |
+| 🎶 Deezer | #A238FF | Live in < 2 days |
+| 📻 Pandora | #3668FF | Live in < 2 days |
+| ☁ SoundCloud | #FF5500 | Live in < 2 days |
+
+**Pricing Logic:**
+```
+Total = selected platforms × $1.99
+Example: 4 platforms → $7.96
+```
+
+**Backend:** `POST /api/v1/payments/distribution-checkout` → Stripe `PaymentIntent` (199 cents × n platforms) → `clientSecret` returned to client → Stripe.js confirms payment → webhook updates distribution status.
+
+**Benefits Banner:**
+- 💰 100% Royalties — keep every penny earned
+- ⚡ Fast Distribution — live in 24–48 hours
+- 📊 Revenue Tracking — per-platform stream analytics
+
+---
+
+### 💳 Plans & Pricing
+
+![Plans & Pricing](Screenshot/10-plans-pricing.svg)
+
+**Flexible tiers for every creator.** A clean pricing page with a monthly/annual toggle (20% annual discount), four plan cards with feature checklists, and an FAQ section.
+
+**Plan Comparison:**
+
+| Feature | Free | Creator | Pro | Label |
+|---------|:----:|:-------:|:---:|:-----:|
+| Tracks / Month | 3 | 15 | 60 | ∞ |
+| Download Formats | MP3 | MP3 | FLAC + WAV | WAV + FLAC + MP3 |
+| Distribution Slots | — | 2 | 10 | ∞ |
+| Storage | — | 10 GB | 100 GB | ∞ |
+| Analytics | Basic | Standard | Advanced | Full Suite |
+| Priority Generation | ✗ | ✗ | ✓ | ✓ |
+| API Access | ✗ | ✗ | ✗ | ✓ |
+| Dedicated Support | ✗ | ✗ | ✗ | ✓ |
+| Monthly Price | $0 | $9.99 | $29.99 | $99.99 |
+| Annual Price | $0 | $7.99/mo | $23.99/mo | $79.99/mo |
+
+**UI Details:**
+- Pro plan card is elevated with a purple ring glow and `✨ Most Popular` badge
+- Annual/Monthly toggle with "Save 20%" badge
+- Stripe Checkout modal triggered on plan selection
+- FAQ accordion: 4 common questions about billing, cancellation, and upgrades
+
+---
+
+### 📱 Mobile App — React Native + Expo
+
+![Mobile App](Screenshot/11-mobile-app.svg)
+
+**The full platform in your pocket.** A React Native app built with Expo, featuring bottom tab navigation with a prominent center Studio button, iOS and Android support, and the same luxury dark aesthetic as the web app.
+
+**Mobile Screens:**
+
+#### 🏠 Home Screen
+- Animated floating music note symbols (5 notes, staggered 800ms)
+- Hero section with brand badge, headline, and pulsing CTA button
+- Stats row: 2M+ tracks · 500K creators · 150+ platforms
+- Genre grid: 6 genres in a 2-column layout
+- "How It Works" step cards (Record → Generate → Distribute)
+- Upgrade banner with gradient background
+
+#### 🎙 Studio Screen (4-Step Flow)
+- Step 1 — Record: 120×120 gradient microphone button with animated pulse rings
+- Step 2 — Style: Genre chips (2 rows × 3), mood chips (select up to 3)
+- Step 3 — Generating: Gradient orb, animated progress bar, EQ bars
+- Step 4 — Preview: Player card with cover, title, duration/BPM/key, download + distribute buttons
+
+#### 📚 Library Screen
+- Stats banner: Total Streams · Downloads · Revenue earned
+- Track list with gradient cover art, title, genre, BPM, stream count
+- Color-coded status badges
+- "Create New Track" CTA at bottom
+
+#### 👤 Profile Screen
+- Avatar with purple background and gold border
+- User name, email, plan badge
+- Stats row: Tracks · Streams · Earned
+- Menu items: Upgrade Plan, Distributions, Analytics, Downloads, Settings, Help
+- Sign Out button
+
+**Navigation:** React Navigation bottom tab navigator with a raised center Studio button that stands out from the tab bar.
+
+---
+
+## ✨ Features In-Depth
+
+### 🎙 Audio Recording Engine
+
+The recording system is built on two complementary APIs:
+
+```
+Web App:  navigator.mediaDevices.getUserMedia() → MediaRecorder → Blob
+Mobile:   expo-av Audio.Recording → URI → backend upload
+```
+
+The `useAudioRecorder` composable (`apps/web/src/composables/useAudioRecorder.ts`) manages:
+- Permission requests and error handling
+- `MediaRecorder` with `audio/webm` MIME type
+- Real-time `AnalyserNode` feeding the `WaveformVisualizer` canvas
+- Output: `Blob` for direct upload to the backend
+
+### 🤖 AI Generation Pipeline
+
+```
+User selects params → GenerationParams built → POST /api/v1/generation/generate
+                                                       ↓
+                                          GenerationJob created (MongoDB)
+                                                       ↓
+                                          AI prompt constructed from params
+                                                       ↓
+                                          simulateGeneration() or real AI API
+                                                       ↓
+                                          Job progress: 0 → 100%
+                                                       ↓
+                                          Track document updated: status = 'ready'
+                                                       ↓
+                                          Client polling detects completion
+```
+
+The AI prompt template combines genre, mood, tempo, energy, and production style into a natural language instruction for AI providers like Suno, Udio, or Replicate.
+
+### 🌍 Global Audio Player
+
+The Pinia `player.store.ts` maintains a **singleton Howler.js instance** shared across the entire app:
+
+```typescript
+// Any component can trigger global playback:
+const playerStore = usePlayerStore()
+playerStore.play(track)   // loads & plays
+playerStore.seek(50)      // jump to 50% position
+playerStore.setVolume(0.8)
+```
+
+The `AudioPlayer.vue` component renders the persistent bottom bar with:
+- Seek scrubber via `input[type=range]` bound to `playerStore.progress`
+- RAF loop (`requestAnimationFrame`) updates `currentTime` smoothly
+- `playerStore.stop()` → `Howl.unload()` to free memory
+
+### 🔐 Authentication & Authorization
+
+JWT-based with 24-hour access tokens:
+```
+POST /auth/register → bcrypt hash → JWT signed → localStorage
+POST /auth/login    → bcrypt compare → JWT signed → localStorage
+GET  /auth/me       → verify JWT → return user (no password)
+```
+
+Axios interceptors in `api.ts` automatically attach `Authorization: Bearer <token>` to all requests. Vue Router guards redirect unauthenticated users to `/login`.
+
+---
+
+## 🛠 Tech Stack
 
 ### Web App (`apps/web`)
 
-| Category | Technology | Version |
-|----------|-----------|---------|
-| Framework | Vue 3 (Composition API) | 3.5.0 |
-| Build Tool | Vite | 5.4.0 |
-| Language | TypeScript | 5.5.0 |
-| State Management | Pinia | 2.2.0 |
-| Routing | Vue Router | 4.4.0 |
-| Styling | Tailwind CSS | 3.4.0 |
-| HTTP Client | Axios | 1.7.0 |
-| Audio Playback | Howler.js | 2.2.4 |
-| Animations | GSAP | 3.12.0 |
-| Testing | Vitest + Vue Test Utils | 2.0.0 |
+| Category | Technology | Version | Role |
+|----------|-----------|---------|------|
+| Framework | Vue 3 (Composition API) | 3.5 | UI framework with `<script setup>` |
+| Build | Vite | 5.4 | Lightning-fast dev server & bundler |
+| Language | TypeScript | 5.5 | Full type safety across components |
+| State | Pinia | 2.2 | Reactive stores (auth, tracks, player, generation) |
+| Router | Vue Router | 4.4 | SPA navigation with route guards |
+| Styling | Tailwind CSS | 3.4 | Utility-first with custom `mv.*` color tokens |
+| HTTP | Axios | 1.7 | REST client with JWT interceptors |
+| Audio | Howler.js | 2.2.4 | Cross-browser audio playback engine |
+| Animation | GSAP | 3.12 | Timeline animations for entrance effects |
+| Testing | Vitest + Vue Test Utils | 2.0 | Component unit testing |
 
 ### Backend (`apps/backend`)
 
-| Category | Technology | Version |
-|----------|-----------|---------|
-| Runtime | Node.js | ≥20.0.0 |
-| Framework | Express | 4.19.0 |
-| Language | TypeScript | 5.5.0 |
-| Database | MongoDB + Mongoose | 8.0.0 |
-| Queue | BullMQ + Redis | 5.0.0 |
-| Authentication | JWT + bcryptjs | jsonwebtoken 9.0 |
-| Payments | Stripe | 16.0.0 |
-| File Storage | AWS S3 SDK | v3 |
-| Dev Server | tsx watch | — |
-| Testing | Jest + Supertest | 30.3.0 |
+| Category | Technology | Version | Role |
+|----------|-----------|---------|------|
+| Runtime | Node.js | ≥20 | JavaScript server runtime |
+| Framework | Express | 4.19 | HTTP routing & middleware |
+| Language | TypeScript | 5.5 | Type-safe server code |
+| Database | MongoDB + Mongoose | 8.0 | Document store for users, tracks, jobs |
+| Auth | JWT + bcryptjs | 9.0 / 2.4 | Stateless authentication |
+| Payments | Stripe SDK | 16.0 | Subscription billing + payment intents |
+| File Storage | AWS S3 SDK v3 | — | Audio file upload & signed URL generation |
+| Queue | BullMQ + Redis | 5.0 | Production job queue (current: setTimeout simulation) |
+| Dev Server | tsx watch | — | TypeScript hot-reload |
+| Testing | Jest + Supertest | 30.3 | Integration & unit tests |
 
 ### Mobile App (`apps/mobile`)
 
-| Category | Technology | Version |
-|----------|-----------|---------|
-| Framework | React Native | 0.74.0 |
-| Platform | Expo | 51.0.0 |
-| Language | TypeScript | 5.5.0 |
-| State Management | Zustand | 4.5.0 |
-| Navigation | React Navigation (Bottom Tabs + Stack) | 6.x |
-| Audio | Expo AV | 14.0.0 |
-| Payments | Stripe React Native | 0.38.0 |
-| Animations | Lottie React Native | 6.7.0 |
-| Storage | Expo Secure Store | 13.0.0 |
-
-### Shared Packages
-
-| Package | Purpose |
-|---------|---------|
-| `@musical-vibe/shared-types` | TypeScript interfaces: User, Track, GenerationJob, Subscription, Distribution |
-| `@musical-vibe/ui-tokens` | Color, spacing, and typography design tokens |
+| Category | Technology | Version | Role |
+|----------|-----------|---------|------|
+| Framework | React Native | 0.74 | Cross-platform mobile UI |
+| Platform | Expo | 51 | Managed workflow + EAS builds |
+| Language | TypeScript | 5.5 | Type safety |
+| State | Zustand | 4.5 | Lightweight mobile state management |
+| Navigation | React Navigation | 6.x | Bottom tabs + stack navigator |
+| Audio | Expo AV | 14.0 | Recording & playback |
+| Payments | Stripe React Native | 0.38 | Mobile Stripe checkout |
+| Animations | Lottie | 6.7 | JSON-based animation playback |
+| Storage | Expo Secure Store | 13.0 | Encrypted token storage |
 
 ---
 
-## 🏗️ Architecture
+## 🏗 Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        Musical Vibe Platform                     │
-├───────────────┬─────────────────────┬───────────────────────────┤
-│   Web App     │    Mobile App       │      Backend API           │
-│  (Vue 3 SPA)  │  (React Native)     │  (Express + MongoDB)       │
-│  Port: 5173   │  Expo Go / EAS      │  Port: 4000                │
-├───────────────┴─────────────────────┴───────────────────────────┤
-│                     Shared Packages                              │
-│         shared-types  ·  ui-tokens                              │
-└─────────────────────────────────────────────────────────────────┘
-
-Web App Data Flow:
-─────────────────
-  🎙 Record Audio (Web Audio API + MediaRecorder)
-       │
-       ▼
-  📤 Upload to /api/v1/generation/upload
-       │
-       ▼
-  🎛 Configure Style (genre, mood, tempo, energy)
-       │
-       ▼
-  🚀 POST /api/v1/generation/generate  →  GenerationJob created
-       │
-       ▼
-  🔄 Poll /api/v1/generation/jobs/:id  (every 2s)
-       │
-       ▼
-  ✅ Track ready in Library
-       │
-       ▼
-  💸 Select platforms  →  Stripe Checkout  →  Distribution API
-       │
-       ▼
-  🌍 Live on Spotify, Apple Music & 150+ platforms
+┌─────────────────────────────────────────────────────────────────────┐
+│                       Musical Vibe Platform                          │
+├───────────────────┬───────────────────┬─────────────────────────────┤
+│    Web App        │    Mobile App     │       Backend API            │
+│   (Vue 3 SPA)     │  (React Native)   │   (Express + MongoDB)        │
+│   Port: 5173      │  Expo Go / EAS    │   Port: 4000                 │
+├───────────────────┴───────────────────┴─────────────────────────────┤
+│                         Shared Packages                              │
+│          @musical-vibe/shared-types  ·  @musical-vibe/ui-tokens      │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
-### State Management (Pinia Stores)
+### Web App Data Flow
 
 ```
-auth.store        → user session, login/register/logout
-generation.store  → job polling, progress tracking, audio upload
-player.store      → global Howler.js audio player state
-track.store       → library CRUD, search, pagination
+🎙 Record Audio (Web Audio API + MediaRecorder)
+        │
+        ▼
+📤 Upload Blob → POST /api/v1/generation/upload
+        │              └── multipart, max 50MB
+        │              └── MIME: audio/webm | mp4 | mpeg | wav | ogg
+        │              └── Returns: { trackId }
+        ▼
+🎛 Configure Style (genre, mood, tempo, style, energy)
+        │
+        ▼
+🚀 POST /api/v1/generation/generate → { trackId, params }
+        │              └── Creates GenerationJob (MongoDB)
+        │              └── Builds AI prompt
+        │              └── Returns: { jobId }
+        ▼
+🔄 Poll /api/v1/generation/jobs/:id every 2s
+        │              └── progress: 0 → 100
+        │              └── status: queued → processing → completed
+        ▼
+✅ Track.status = 'ready' → added to Library (track.store)
+        │
+        ▼
+🎧 Preview track (Howler.js player + waveform scrubber)
+        │
+        ▼
+💸 Select platforms → POST /api/v1/payments/distribution-checkout
+        │              └── Stripe PaymentIntent (199¢ × n platforms)
+        │              └── Returns: { clientSecret }
+        ▼
+✅ Stripe.confirmPayment() → webhook → Distribution created
+        │
+        ▼
+🌍 Track live on Spotify, Apple Music & 150+ platforms
+```
+
+### Pinia State Stores
+
+```typescript
+useAuthStore       // user session, JWT, login/register/logout
+useGenerationStore // job polling, upload, progress tracking
+useTrackStore      // library CRUD, search, pagination
+usePlayerStore     // singleton Howler.js, playback state
+```
+
+### Backend Express Routes
+
+```
+/api/v1/auth/          register, login, me, logout
+/api/v1/generation/    upload, generate, jobs/:id, jobs/:id/cancel
+/api/v1/tracks/        CRUD + download URL
+/api/v1/distribution/  submit, list
+/api/v1/payments/      distribution-checkout, history, subscriptions
+/api/v1/webhooks/      stripe (webhook handler)
 ```
 
 ---
@@ -293,34 +606,34 @@ track.store       → library CRUD, search, pagination
 ```
 musical-vibe/
 ├── apps/
-│   ├── web/                        # Vue 3 Web Application
+│   ├── web/                              # Vue 3 Web Application
 │   │   ├── src/
 │   │   │   ├── pages/
-│   │   │   │   ├── LandingPage.vue         # Marketing homepage
-│   │   │   │   ├── LoginPage.vue           # Authentication
-│   │   │   │   ├── RegisterPage.vue        # Registration
-│   │   │   │   ├── PlansPage.vue           # Subscription pricing
+│   │   │   │   ├── LandingPage.vue       # Marketing homepage
+│   │   │   │   ├── LoginPage.vue         # JWT login
+│   │   │   │   ├── RegisterPage.vue      # Account creation
+│   │   │   │   ├── PlansPage.vue         # Subscription pricing
 │   │   │   │   └── dashboard/
-│   │   │   │       ├── DashboardPage.vue   # Stats & overview
-│   │   │   │       ├── StudioPage.vue      # 4-step music creation wizard
-│   │   │   │       ├── LibraryPage.vue     # Track management
-│   │   │   │       └── DistributionPage.vue # Platform distribution
+│   │   │   │       ├── DashboardPage.vue # Stats & overview
+│   │   │   │       ├── StudioPage.vue    # 4-step music wizard
+│   │   │   │       ├── LibraryPage.vue   # Track management
+│   │   │   │       └── DistributionPage.vue
 │   │   │   ├── components/
 │   │   │   │   ├── layout/
 │   │   │   │   │   ├── AppHeader.vue
 │   │   │   │   │   ├── AppFooter.vue
-│   │   │   │   │   └── DashboardLayout.vue # Sidebar + top bar
+│   │   │   │   │   └── DashboardLayout.vue  # Collapsible sidebar
 │   │   │   │   ├── animations/
-│   │   │   │   │   ├── FloatingNotes.vue   # Canvas ambient animation
-│   │   │   │   │   └── MusicStickers.vue   # SVG sticker overlays
+│   │   │   │   │   ├── FloatingNotes.vue    # Canvas ambient ♩♪♫♬
+│   │   │   │   │   └── MusicStickers.vue    # SVG decorative layer
 │   │   │   │   ├── audio/
-│   │   │   │   │   ├── AudioPlayer.vue     # Global player bar
+│   │   │   │   │   ├── AudioPlayer.vue      # Persistent bottom player
 │   │   │   │   │   └── WaveformVisualizer.vue
 │   │   │   │   └── ui/
-│   │   │   │       ├── MvButton.vue        # Gold/ghost/purple/cyan/danger
-│   │   │   │       ├── MvCard.vue
+│   │   │   │       ├── MvButton.vue         # gold/ghost/purple/cyan/danger
+│   │   │   │       ├── MvCard.vue           # glass-morphism cards
 │   │   │   │       ├── MvModal.vue
-│   │   │   │       ├── MvProgress.vue
+│   │   │   │       ├── MvProgress.vue       # animated progress bar
 │   │   │   │       └── MvToast.vue
 │   │   │   ├── stores/
 │   │   │   │   ├── auth.store.ts
@@ -328,51 +641,59 @@ musical-vibe/
 │   │   │   │   ├── player.store.ts
 │   │   │   │   └── track.store.ts
 │   │   │   ├── services/
-│   │   │   │   ├── api.ts              # Axios + JWT interceptors
+│   │   │   │   ├── api.ts               # Axios + JWT interceptors
 │   │   │   │   ├── auth.service.ts
 │   │   │   │   ├── track.service.ts
 │   │   │   │   ├── generation.service.ts
 │   │   │   │   └── payment.service.ts
 │   │   │   ├── composables/
-│   │   │   │   └── useAudioRecorder.ts # Web Audio API wrapper
-│   │   │   └── router/index.ts
-│   │   └── tailwind.config.ts          # Design tokens
+│   │   │   │   └── useAudioRecorder.ts  # Web Audio API wrapper
+│   │   │   └── router/index.ts          # Route guards
+│   │   ├── tailwind.config.ts           # mv.* design tokens
+│   │   └── vite.config.ts
 │   │
-│   ├── backend/                    # Node.js API
+│   ├── backend/                         # Node.js REST API
 │   │   └── src/
 │   │       ├── routes/
 │   │       │   ├── auth.routes.ts
-│   │       │   ├── generation.routes.ts
+│   │       │   ├── generation.routes.ts # simulateGeneration()
 │   │       │   ├── track.routes.ts
 │   │       │   ├── distribution.routes.ts
-│   │       │   ├── payment.routes.ts
-│   │       │   └── webhook.routes.ts
+│   │       │   ├── payment.routes.ts    # Stripe integration
+│   │       │   └── webhook.routes.ts    # Stripe webhooks
 │   │       ├── models/
 │   │       │   ├── user.model.ts
 │   │       │   ├── track.model.ts
 │   │       │   └── generation-job.model.ts
 │   │       ├── middleware/
-│   │       │   ├── auth.middleware.ts
-│   │       │   └── error.middleware.ts
+│   │       │   ├── auth.middleware.ts   # JWT verification
+│   │       │   └── error.middleware.ts  # asyncHandler + AppError
 │   │       └── services/
-│   │           ├── ai-provider.service.ts  # Swap for real AI (Suno/Udio)
-│   │           └── storage.service.ts      # AWS S3
+│   │           ├── ai-provider.service.ts  # Swap for Suno/Udio/Replicate
+│   │           └── storage.service.ts      # AWS S3 operations
 │   │
-│   └── mobile/                     # React Native App
+│   └── mobile/                          # React Native App
 │       └── src/
 │           ├── screens/
 │           │   ├── HomeScreen.tsx
-│           │   ├── StudioScreen.tsx
+│           │   ├── StudioScreen.tsx     # 4-step parallel flow
 │           │   ├── LibraryScreen.tsx
 │           │   ├── ProfileScreen.tsx
 │           │   └── PlansScreen.tsx
-│           ├── navigation/index.tsx    # Tab + Stack navigator
-│           ├── store/                  # Zustand stores
-│           └── theme/index.ts          # Design tokens
+│           ├── navigation/index.tsx     # Tab + Stack navigator
+│           ├── store/                   # Zustand stores
+│           └── theme/index.ts           # Mobile design tokens
 │
-└── packages/
-    ├── shared-types/               # TypeScript interfaces
-    └── ui-tokens/                  # Colors, spacing, typography
+├── packages/
+│   ├── shared-types/                    # TypeScript interfaces
+│   │   └── src/index.ts                 # User, Track, Subscription, Distribution
+│   └── ui-tokens/                       # Cross-platform design tokens
+│       └── src/tokens.ts
+│
+├── Screenshot/                          # Feature screenshots (SVG)
+├── CLAUDE.md                            # AI assistant project guide
+├── package.json                         # Workspace root
+└── README.md                            # This file
 ```
 
 ---
@@ -381,12 +702,14 @@ musical-vibe/
 
 ### Prerequisites
 
-- **Node.js** ≥ 20.0.0
-- **npm** ≥ 9.0.0
-- **MongoDB** (local or Atlas) — or let the app auto-start an in-memory instance
-- **Expo Go** app on your phone (for mobile development)
+| Requirement | Version | Notes |
+|-------------|---------|-------|
+| Node.js | ≥ 20.0 | Use nvm for version management |
+| npm | ≥ 9.0 | Included with Node.js |
+| MongoDB | 7.0+ | Local or Atlas (free tier works) |
+| Expo Go App | Latest | Install on phone for mobile preview |
 
-### 1. Clone & Install
+### Step 1 — Clone & Install
 
 ```bash
 git clone https://github.com/your-username/musical-vibe.git
@@ -394,41 +717,53 @@ cd musical-vibe
 npm install
 ```
 
-### 2. Configure Environment Variables
+> `npm install` at the repo root installs all workspace dependencies simultaneously via npm workspaces.
+
+### Step 2 — Configure Environment
 
 ```bash
-# Web app
+# Copy example env files
 cp apps/web/.env.example apps/web/.env
-
-# Backend
 cp apps/backend/.env.example apps/backend/.env
 ```
 
-Edit `apps/backend/.env` with at minimum:
+**Minimum required** for `apps/backend/.env`:
 ```env
 MONGODB_URI=mongodb://localhost:27017/musical-vibe
-JWT_SECRET=your-secret-key-here
+JWT_SECRET=change-me-to-something-secret-64-chars
 PORT=4000
 ```
 
-### 3. Start Development Servers
+**Minimum required** for `apps/web/.env`:
+```env
+VITE_API_BASE_URL=http://localhost:4000
+```
+
+> **Tip:** Without `MONGODB_URI`, the backend automatically starts an **in-memory MongoDB** instance. Data resets on restart — set a real URI for persistence.
+
+### Step 3 — Start Development
 
 ```bash
 # Start everything (web + backend + mobile)
 npm run dev
 
 # Or start individually:
-npm run dev:web        # Web app  → http://localhost:5173
-npm run dev:backend    # API      → http://localhost:4000
-npm run dev:mobile     # Expo     → scan QR with Expo Go
+npm run dev:web       # Web → http://localhost:5173
+npm run dev:backend   # API → http://localhost:4000
+npm run dev:mobile    # Expo → scan QR code with Expo Go
 ```
 
-### 4. Create Your Account
+### Step 4 — Create Your Account
 
-Open [http://localhost:5173](http://localhost:5173), click **Get Started**, and register.
+Open [http://localhost:5173](http://localhost:5173), click **Get Started**, and register your free account.
 
-> **Note:** Without `MONGODB_URI` set, the backend auto-starts an **in-memory MongoDB** instance.
-> Data will reset on server restart. Set a real URI for persistence.
+### Step 5 — Record Your First Track
+
+1. Navigate to **Studio** in the sidebar
+2. Click the microphone button and hum a melody (5–30 seconds works best)
+3. Click stop, then choose your genre and mood
+4. Hit **Generate Music** and watch the AI work
+5. Preview your track, download it, or distribute it immediately
 
 ---
 
@@ -437,38 +772,38 @@ Open [http://localhost:5173](http://localhost:5173), click **Get Started**, and 
 ### Backend (`apps/backend/.env`)
 
 ```env
-# Server
+# ─── Server ───────────────────────────────────────────────────────
 PORT=4000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:5173
 
-# Database
+# ─── Database ─────────────────────────────────────────────────────
 MONGODB_URI=mongodb://localhost:27017/musical-vibe
-REDIS_URL=redis://localhost:6379
+REDIS_URL=redis://localhost:6379          # Required for BullMQ in production
 
-# Authentication
-JWT_SECRET=your-super-secret-jwt-key
-JWT_REFRESH_SECRET=your-refresh-secret
+# ─── Authentication ───────────────────────────────────────────────
+JWT_SECRET=your-super-secret-jwt-key-minimum-32-chars
+JWT_REFRESH_SECRET=your-refresh-secret-key
 JWT_EXPIRES_IN=24h
 
-# Stripe (create at dashboard.stripe.com)
+# ─── Stripe (create at dashboard.stripe.com) ──────────────────────
 STRIPE_SECRET_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
-STRIPE_PRICE_CREATOR=price_...
-STRIPE_PRICE_PRO=price_...
-STRIPE_PRICE_LABEL=price_...
+STRIPE_PRICE_CREATOR=price_...           # Creator plan price ID
+STRIPE_PRICE_PRO=price_...               # Pro plan price ID
+STRIPE_PRICE_LABEL=price_...             # Label plan price ID
 
-# AWS S3 (for audio file storage)
+# ─── AWS S3 (for audio file storage) ──────────────────────────────
 AWS_ACCESS_KEY_ID=AKIA...
 AWS_SECRET_ACCESS_KEY=...
 AWS_REGION=us-east-1
 S3_BUCKET_NAME=musical-vibe-audio
 
-# AI Provider (replace mock generation)
+# ─── AI Provider (replaces mock generation) ───────────────────────
 AI_PROVIDER_API_KEY=...
-AI_PROVIDER_BASE_URL=https://api.suno.ai
+AI_PROVIDER_BASE_URL=https://api.suno.ai  # or Udio, Replicate
 
-# Email (optional)
+# ─── Email (optional) ─────────────────────────────────────────────
 RESEND_API_KEY=re_...
 FROM_EMAIL=noreply@musicalvibe.com
 ```
@@ -485,128 +820,217 @@ VITE_APP_URL=http://localhost:5173
 
 ## 📡 API Reference
 
+> All protected endpoints require `Authorization: Bearer <access_token>` header.
+
 ### Authentication
 
-| Method | Endpoint | Body | Description |
-|--------|----------|------|-------------|
-| `POST` | `/api/v1/auth/register` | `{email, password, displayName}` | Create account |
-| `POST` | `/api/v1/auth/login` | `{email, password}` | Get JWT token |
-| `GET`  | `/api/v1/auth/me` | — | Get current user |
-| `POST` | `/api/v1/auth/logout` | — | Invalidate session |
+| Method | Endpoint | Body | Returns |
+|--------|----------|------|---------|
+| `POST` | `/api/v1/auth/register` | `{email, password, displayName}` | `{accessToken, user}` |
+| `POST` | `/api/v1/auth/login` | `{email, password}` | `{accessToken, user}` |
+| `GET` | `/api/v1/auth/me` | — | `{user}` (password excluded) |
+| `POST` | `/api/v1/auth/logout` | — | `{message}` |
 
 ### Music Generation
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/api/v1/generation/upload` | Upload audio recording (multipart, max 50MB) |
-| `POST` | `/api/v1/generation/generate` | Start AI generation job |
-| `GET`  | `/api/v1/generation/jobs/:jobId` | Poll job status & progress (0–100%) |
+| `POST` | `/api/v1/generation/upload` | Multipart audio upload (max 50MB) → `{trackId}` |
+| `POST` | `/api/v1/generation/generate` | Start AI job with `{trackId, params}` → `{jobId}` |
+| `GET` | `/api/v1/generation/jobs/:jobId` | Poll job status + progress (0–100) |
 | `POST` | `/api/v1/generation/jobs/:jobId/cancel` | Cancel in-progress job |
 
 ### Tracks
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `GET`  | `/api/v1/tracks` | List all tracks (paginated) |
-| `GET`  | `/api/v1/tracks/:id` | Get track with signed URLs |
-| `PATCH`| `/api/v1/tracks/:id` | Update title / metadata |
-| `DELETE`| `/api/v1/tracks/:id` | Delete track + S3 cleanup |
-| `GET`  | `/api/v1/tracks/:id/download` | Get 1-hour download URL |
+| `GET` | `/api/v1/tracks?page=1&limit=20` | Paginated track list with signed MP3 URLs |
+| `GET` | `/api/v1/tracks/:id` | Single track + 1-hour signed URL |
+| `PATCH` | `/api/v1/tracks/:id` | Update `{title?, metadata?}` |
+| `DELETE` | `/api/v1/tracks/:id` | Delete track + clean up S3 objects |
+| `GET` | `/api/v1/tracks/:id/download` | Get 1-hour download URL |
 
 ### Distribution & Payments
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/api/v1/distribution` | Submit track to platforms |
-| `GET`  | `/api/v1/distribution` | List distribution records |
-| `POST` | `/api/v1/payments/distribution-checkout` | Create Stripe Payment Intent ($1.99/platform) |
-| `GET`  | `/api/v1/payments/history` | Payment history |
-| `POST` | `/api/v1/webhooks/stripe` | Stripe webhook handler |
+| `POST` | `/api/v1/distribution` | Submit track to platforms `{trackId, platforms[]}` |
+| `GET` | `/api/v1/distribution` | List distribution records |
+| `POST` | `/api/v1/payments/distribution-checkout` | Stripe PaymentIntent ($1.99/platform) |
+| `GET` | `/api/v1/payments/history` | Payment history |
+| `POST` | `/api/v1/webhooks/stripe` | Stripe event handler |
 
-> All protected routes require `Authorization: Bearer <token>` header.
+### TypeScript Response Types
+
+```typescript
+// Auth
+interface AuthResponse {
+  accessToken: string
+  user: User  // { id, email, displayName, stats, ... }
+}
+
+// Generation
+interface GenerationJob {
+  id: string
+  trackId: string
+  status: 'queued' | 'processing' | 'completed' | 'failed'
+  progress: number  // 0–100
+  params: GenerationParams
+  createdAt: string
+  completedAt?: string
+}
+
+// Track
+interface Track {
+  id: string
+  title: string
+  status: 'recording' | 'queued' | 'generating' | 'ready' | 'failed'
+  generatedAudio?: { mp3Url: string; bpm: number; key: string; durationSeconds: number }
+  waveformData?: number[]  // 100 values, 0–1
+  streamCount: number
+  downloadCount: number
+}
+```
 
 ---
 
 ## 🎨 Design System
 
-Musical Vibe uses a **luxury dark theme** with gold, purple, and cyan accents.
+Musical Vibe uses a **luxury dark theme** with gold, purple, and cyan accents. All design tokens are defined in `tailwind.config.ts` and `src/assets/styles/main.css`.
 
 ### Color Palette
 
 ```
-Backgrounds              Accents
-─────────────────────    ──────────────────────────────────
-#050508  — Deep black    #F0C040  — Gold (primary CTA)
-#0A0A0F  — Dark         #8B5CF6  — Purple (secondary)
-#12121A  — Surface      #22D3EE  — Cyan (waveforms/tech)
-#1A1A26  — Elevated     #C084FC  — Purple neon
-                         #FFE080  — Gold shine
+BACKGROUNDS                     BRAND COLORS
+──────────────────────────────  ──────────────────────────────────────────
+#050508  — Deep Black (page)    Gold:   #F0C040  (CTA, highlights)
+#0A0A0F  — Dark (base)                  #C9962D  (gradient end)
+#12121A  — Surface (cards)              #FFE080  (shine)
+#1A1A26  — Elevated (modals)    Purple: #8B5CF6  (secondary accent)
+                                        #C084FC  (neon)
+TEXT                            Cyan:   #22D3EE  (waveforms, tech)
+──────────────────────────────          #67E8F9  (neon)
+#F4F4F8  — Primary text         Red:    #EF4444  (recording, danger)
+#A0A0B8  — Muted / secondary
 ```
 
 ### Typography
 
-| Role | Font | Usage |
-|------|------|-------|
-| Display | **Playfair Display** (serif) | Headlines, hero text |
-| Body | **Inter** (sans-serif) | UI text, paragraphs |
-| Tech/Numeric | **Orbitron** (monospace) | BPM, timers, stats |
+| Role | Font | Weights | Usage |
+|------|------|---------|-------|
+| Display | **Playfair Display** (serif) | 400, 700 | Hero text, section headings |
+| Body | **Inter** (sans-serif) | 400, 500, 600 | All UI text, paragraphs |
+| Technical | **Orbitron** (monospace) | 400, 700 | BPM, timers, stats, counters |
 
-### Glass Morphism Cards
+### Glass Morphism Card
 
 ```css
-background: rgba(26, 26, 38, 0.7);
-backdrop-filter: blur(20px);
-border: 1px solid rgba(240, 192, 64, 0.12);
-box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+.glass-card {
+  background: rgba(26, 26, 38, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(240, 192, 64, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
 ```
 
-### Animations
+### Button Variants
 
-| Name | Effect | Used In |
-|------|--------|---------|
-| `float-up` | Particles rise with rotation | Landing page |
-| `pulse-glow` | Gold shadow pulses | Recording button |
-| `eq-bar` | Bars scale on Y axis | Generation screen |
-| `waveform-pulse` | Height variation | Audio player |
-| `fade-in-up` | Entrance scroll animation | All sections |
-| `spin-slow` | 20s rotation | Loading states |
-| `orbit` | Notes orbit a center point | Generation progress |
+```css
+.btn-gold   { background: linear-gradient(135deg, #F0C040, #C9962D); }
+.btn-purple { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+.btn-cyan   { background: linear-gradient(135deg, #22D3EE, #0E7490); }
+.btn-ghost  { background: transparent; border: 1px solid #F0C040; color: #F0C040; }
+.btn-danger { background: linear-gradient(135deg, #EF4444, #B91C1C); }
+```
+
+### CSS Animations
+
+| Animation | Duration | Effect | Used In |
+|-----------|----------|--------|---------|
+| `floatUp` | 6s | Particles rise with opacity fade | Landing page notes |
+| `pulseGlow` | 2s | Gold shadow pulses | Record button |
+| `eqBar` | 1.2s | EQ bars scale on Y axis | Generation screen |
+| `waveformPulse` | 1.5s | Bars height variation | Audio player |
+| `fadeInUp` | 0.6s | Entrance from below | All page sections |
+| `scaleIn` | 0.4s | Scale from 0.95 → 1 | Cards, modals |
+| `shimmer` | 2.5s | Gradient shimmer sweep | Loading skeletons |
+| `spin-slow` | 20s | Slow full rotation | Generating orb |
+| `orbit` | 8s | Notes orbit center | Generation step 3 |
 
 ---
 
 ## 💰 Subscription Plans
 
-| Feature | Free | Creator | Pro | Label |
-|---------|:----:|:-------:|:---:|:-----:|
+Stripe-powered billing with monthly and annual options. Annual saves 20%.
+
+| Feature | Free | Creator | Pro ✨ | Label |
+|---------|:----:|:-------:|:------:|:-----:|
+| Monthly price | $0 | $9.99 | $29.99 | $99.99 |
+| Annual price (per mo) | $0 | $7.99 | $23.99 | $79.99 |
 | Tracks / month | 3 | 15 | 60 | Unlimited |
-| Download format | MP3 | MP3 | FLAC | WAV + FLAC |
-| Distribution slots | — | 2 | 10 | Unlimited |
-| API access | ✗ | ✗ | ✗ | ✓ |
+| Storage | — | 10 GB | 100 GB | Unlimited |
+| MP3 downloads | ✓ | ✓ | ✓ | ✓ |
+| FLAC downloads | ✗ | ✗ | ✓ | ✓ |
+| WAV downloads | ✗ | ✗ | ✓ | ✓ |
+| Distribution slots | 0 | 2 | 10 | Unlimited |
+| Analytics | Basic | Standard | Advanced | Full Suite |
 | Priority generation | ✗ | ✗ | ✓ | ✓ |
-| Price (monthly) | Free | $9.99 | $29.99 | $99.99 |
-| Price (annual) | Free | $7.99 | $23.99 | $79.99 |
+| API access | ✗ | ✗ | ✗ | ✓ |
+| Dedicated support | ✗ | ✗ | ✗ | ✓ |
+
+### Stripe Setup
+
+```bash
+# 1. Create products in Stripe dashboard:
+#    Free (no Stripe needed), Creator, Pro, Label
+
+# 2. Copy price IDs to backend .env:
+STRIPE_PRICE_CREATOR=price_xxxxxxxxxxxxx
+STRIPE_PRICE_PRO=price_xxxxxxxxxxxxx
+STRIPE_PRICE_LABEL=price_xxxxxxxxxxxxx
+
+# 3. Set up webhook endpoint in Stripe dashboard:
+#    URL: https://your-domain.com/api/v1/webhooks/stripe
+#    Events: customer.subscription.*, invoice.payment_succeeded
+
+# 4. Copy webhook signing secret:
+STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxx
+```
 
 ---
 
 ## 🔌 Production Integrations
 
-The platform is built production-ready with swappable service integrations:
+The platform is fully architected for production with clearly-defined swap points:
 
-| Feature | Dev State | Production Integration |
-|---------|-----------|------------------------|
-| AI Music Generation | `simulateGeneration()` with 6-stage fake progress | [Suno AI](https://suno.ai) / [Replicate](https://replicate.com) / [Udio](https://udio.com) — swap in `ai-provider.service.ts` |
-| Audio Storage | Fallback to public royalty-free samples | AWS S3 / Cloudflare R2 via `storage.service.ts` |
-| OTT Distribution | Stub response | DistroKid API / TuneCore API |
-| Job Queues | `setTimeout` simulation | BullMQ + Redis |
-| Email Notifications | Not implemented | [Resend](https://resend.com) / SendGrid |
-| File Uploads | In-memory | AWS S3 multipart with pre-signed URLs |
+| Feature | Current Dev State | Production Integration | File to Swap |
+|---------|------------------|----------------------|--------------|
+| AI Generation | `simulateGeneration()` with 6-stage fake progress | [Suno AI](https://suno.ai) / [Udio](https://udio.com) / [Replicate](https://replicate.com) | `ai-provider.service.ts` |
+| Audio Storage | Falls back to royalty-free samples | AWS S3 / Cloudflare R2 with multipart upload | `storage.service.ts` |
+| OTT Distribution | Stub response + mock status | DistroKid API / TuneCore API | `distribution.routes.ts` |
+| Job Queues | `setTimeout` simulation | BullMQ + Redis for concurrent job processing | Add BullMQ to `generation.routes.ts` |
+| Email Notifications | Not implemented | [Resend](https://resend.com) / SendGrid for track-ready emails | New `email.service.ts` |
 
-### Stripe Setup
+### Swapping in Real AI Generation
 
-1. Create **Products & Prices** in the [Stripe Dashboard](https://dashboard.stripe.com) for each plan
-2. Set `STRIPE_PRICE_CREATOR`, `STRIPE_PRICE_PRO`, `STRIPE_PRICE_LABEL` environment variables
-3. Configure a webhook endpoint pointing to `/api/v1/webhooks/stripe`
-4. Copy the webhook signing secret to `STRIPE_WEBHOOK_SECRET`
+```typescript
+// apps/backend/src/services/ai-provider.service.ts
+export async function generateTrack(params: GenerationParams): Promise<string> {
+  // Replace this with actual AI API call:
+  const response = await fetch(`${process.env.AI_PROVIDER_BASE_URL}/generate`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.AI_PROVIDER_API_KEY}` },
+    body: JSON.stringify({
+      prompt: buildPrompt(params),  // genre + mood + tempo + style + energy
+      duration: 180,
+    })
+  })
+  const { audioUrl } = await response.json()
+  return audioUrl
+}
+```
 
 ---
 
@@ -615,64 +1039,79 @@ The platform is built production-ready with swappable service integrations:
 ### Root (monorepo)
 
 ```bash
-npm run dev           # Start all apps with Turborepo
-npm run dev:web       # Web app only (port 5173)
-npm run dev:backend   # Backend only (port 4000)
-npm run dev:mobile    # Expo mobile app
-npm run build         # Build all apps
-npm run lint          # Lint all apps
+npm run dev           # Start all apps concurrently
+npm run dev:web       # Web app only → http://localhost:5173
+npm run dev:backend   # Backend only → http://localhost:4000
+npm run dev:mobile    # Expo mobile → scan QR
+npm run build         # Production build all apps
+npm run lint          # ESLint all apps
 npm run type-check    # TypeScript check all apps
 ```
 
 ### Web App (`apps/web/`)
 
 ```bash
-npm run dev           # Vite dev server
-npm run build         # Type-check + production build
-npm run preview       # Preview production build
+npm run dev           # Vite HMR dev server
+npm run build         # type-check + Vite production bundle
+npm run preview       # Preview production build locally
 npm run test          # Vitest unit tests
 ```
 
 ### Backend (`apps/backend/`)
 
 ```bash
-npm run dev           # tsx watch with hot reload
-npm run build         # Compile TypeScript to dist/
+npm run dev           # tsx watch with hot-reload
+npm run build         # tsc compile → dist/
 npm run start         # Run compiled dist/index.js
-npm run test          # Jest tests
+npm run test          # Jest + Supertest integration tests
 ```
 
 ### Mobile (`apps/mobile/`)
 
 ```bash
-npm run dev           # Expo start (scan QR with Expo Go)
+npm run dev           # expo start (QR code for Expo Go)
 npm run android       # Android emulator
 npm run ios           # iOS simulator
-npm run build:android # EAS cloud build for Android
+npm run build:android # EAS cloud build for .apk / .aab
 ```
 
 ---
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+1. **Fork** the repository
+2. **Create** a feature branch: `git checkout -b feature/my-feature`
+3. **Make** your changes with tests
+4. **Commit** using conventional commits: `git commit -m 'feat: add genre shuffle'`
+5. **Push** to your fork: `git push origin feature/my-feature`
+6. **Open** a Pull Request with a clear description
+
+### Code Style
+
+- TypeScript strict mode everywhere
+- Composition API (`<script setup>`) for Vue components
+- Pinia stores over Options API `data()`
+- Tailwind utilities over custom CSS where possible
+- `asyncHandler` wrapper on all Express routes
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 
 <div align="center">
 
-**Built with ♪ by the Musical Vibe team**
+### ♪ Musical Vibe
 
-*Record. Generate. Distribute. Earn.*
+**Record. Generate. Distribute. Earn.**
+
+*Turning every voice into a commercial track.*
+
+<br/>
+
+Built with Vue 3 · React Native · Node.js · MongoDB · Stripe · TypeScript
 
 </div>

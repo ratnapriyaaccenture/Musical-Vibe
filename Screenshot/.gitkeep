@@ -1,0 +1,20 @@
+# Screenshots Directory
+
+Place your app screenshots here with these exact filenames:
+
+Landing page:         landing-page.png
+Login screen:         login.png
+Register screen:      register.png
+Dashboard:            dashboard.png
+Studio - Record:      studio-record.png
+Studio - Style:       studio-style.png
+Studio - Generating:  studio-generating.png
+Studio - Preview:     studio-preview.png
+Library:              library.png
+Distribution:         distribution.png
+Plans/Pricing:        plans.png
+Mobile Home:          mobile-home.png
+Mobile Studio:        mobile-studio.png
+Mobile Library:       mobile-library.png
+
+Recommended size: 1280x800px for web, 390x844px for mobile (iPhone 14 Pro)
